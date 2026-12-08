@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Luật Đất Đai 47/2026/QH16 - Bản Mobile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.6;
+            padding-bottom: 76px;
+        }
+        /* Sticky Mobile Top Bar */
+        .mobile-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #0f3d3e;
+            color: #ffffff;
+            padding: 10px 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+        }
+        .topbar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .topbar-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+        .topbar-sub {
+            font-size: 0.72rem;
+            color: #fde047;
+            display: block;
+        }
+        .menu-btn {
+            background: rgba(255,255,255,0.18);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .search-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.92rem;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+        }
+        .search-btn {
+            background: #d97706;
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .clear-btn {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .search-status {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        /* Slide-over TOC Drawer */
+        .toc-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 2000;
+        }
+        .toc-overlay.open {
+            display: block;
+        }
+        .toc-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 85%;
+            max-width: 340px;
+            background: #0f3d3e;
+            color: #fff;
+            z-index: 2001;
+            overflow-y: auto;
+            padding: 18px 14px 40px 14px;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
+        }
+        .toc-drawer.open {
+            transform: translateX(0);
+        }
+        .toc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .toc-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .toc-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 10px;
+            color: #f8fafc;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+        .toc-item:active {
+            background: #1a5f61;
+        }
+        .toc-num {
+            background: #d97706;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        /* Container */
+        .container {
+            padding: 12px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        /* Meta Card */
+        .meta-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            border-left: 5px solid #d97706;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+        }
+        .meta-card h1 {
+            font-size: 1.18rem;
+            color: #0f3d3e;
+            margin-bottom: 6px;
+            line-height: 1.35;
+        }
+        .meta-card p {
+            font-size: 0.86rem;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 0.8rem;
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .meta-grid div strong {
+            display: block;
+            color: #0f3d3e;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+        }
+
+        /* Topic Section */
+        .topic-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 16px 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+            scroll-margin-top: 112px;
+        }
+        .topic-header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .topic-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #0f3d3e;
+            line-height: 1.38;
+            margin-bottom: 6px;
+        }
+        .article-range-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .summary-box {
+            background: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 12px 12px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+        }
+        .summary-box h4 {
+            color: #92400e;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+        .summary-box ul {
+            padding-left: 18px;
+        }
+        .summary-box li {
+            margin-bottom: 6px;
+        }
+
+        /* Responsive Table Wrapper */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 12px 0 16px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+        .key-point-table {
+            width: 100%;
+            min-width: 540px;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+        }
+        .key-point-table th, .key-point-table td {
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .key-point-table th {
+            background: #0f3d3e;
+            color: #fff;
+        }
+
+        /* Accordion Citation Cards */
+        .citation-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .citation-header {
+            background: #f8fafc;
+            padding: 12px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .citation-header:active {
+            background: #e2e8f0;
+        }
+        .citation-title {
+            font-weight: 700;
+            color: #0f3d3e;
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+        .citation-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            color: #475569;
+        }
+        .page-tag {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .citation-body {
+            padding: 12px 14px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            border-left: 4px solid #0f3d3e;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            color: #1e293b;
+            display: block;
+        }
+        .citation-body.collapsed {
+            display: none;
+        }
+        .citation-body p {
+            margin-bottom: 10px;
+        }
+        .citation-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Bottom Floating Quick Bar */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            z-index: 999;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+        }
+        .bottom-btn {
+            flex: 1;
+            padding: 9px 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f3d3e;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+        }
+        .bottom-btn.primary {
+            background: #0f3d3e;
+            color: #fff;
+            border-color: #0f3d3e;
+        }
+
+        mark {
+            background-color: #fef08a;
+            color: #000;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="mobile-topbar">
+    <div class="topbar-row">
+        <div>
+            <span class="topbar-title">LUẬT ĐẤT ĐAI 47/2026/QH16</span>
+            <span class="topbar-sub">13 Chủ đề • Có trích dẫn nguyên văn</span>
+        </div>
+        <button class="menu-btn" onclick="openToc()">☰ Mục lục (13)</button>
+    </div>
+    <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="Tìm từ khóa (vd: 75%, bảng giá đất, BT, cấp xã)...">
+        <button class="search-btn" onclick="filterContent()">Tìm</button>
+        <button class="clear-btn" onclick="resetSearch()">✕</button>
+    </div>
+    <div class="search-status" id="searchStats">Đang hiển thị tất cả 13 chủ đề</div>
+</div>
+
+<!-- Drawer Mục Lục -->
+<div class="toc-overlay" id="tocOverlay" onclick="closeToc()"></div>
+<aside class="toc-drawer" id="tocDrawer">
+    <div class="toc-header">
+        <strong>MỤC LỤC 13 CHỦ ĐỀ</strong>
+        <button class="toc-close" onclick="closeToc()">✕</button>
+    </div>
+    <a href="#chu-de-1" class="toc-item" onclick="closeToc()"><span class="toc-num">1</span><span>Quy định chung, Phân loại đất & Hành vi cấm (Đ.1–10)</span></a>
+    <a href="#chu-de-2" class="toc-item" onclick="closeToc()"><span class="toc-num">2</span><span>Sở hữu toàn dân, Phân cấp quản lý & Dân tộc (Đ.11–20)</span></a>
+    <a href="#chu-de-3" class="toc-item" onclick="closeToc()"><span class="toc-num">3</span><span>Quyền, Nghĩa vụ NSDĐ & Giao dịch, Tách/Hợp thửa (Đ.21–29)</span></a>
+    <a href="#chu-de-4" class="toc-item" onclick="closeToc()"><span class="toc-num">4</span><span>Quy hoạch & Kế hoạch sử dụng đất (Đ.30–32)</span></a>
+    <a href="#chu-de-5" class="toc-item" onclick="closeToc()"><span class="toc-num">5</span><span>Thu hồi đất, Trưng dụng & Quỹ đất (Đ.33–40)</span></a>
+    <a href="#chu-de-6" class="toc-item" onclick="closeToc()"><span class="toc-num">6</span><span>Bồi thường, Hỗ trợ & Tái định cư (Đ.41–48)</span></a>
+    <a href="#chu-de-7" class="toc-item" onclick="closeToc()"><span class="toc-num">7</span><span>Giao đất, Cho thuê đất, Chuyển mục đích, Đấu giá/thầu (Đ.49–59)</span></a>
+    <a href="#chu-de-8" class="toc-item" onclick="closeToc()"><span class="toc-num">8</span><span>Địa giới, Bản đồ địa chính & Cấp Giấy chứng nhận (Đ.60–70)</span></a>
+    <a href="#chu-de-9" class="toc-item" onclick="closeToc()"><span class="toc-num">9</span><span>Tài chính đất đai & Giá đất 3 năm/lần (Đ.71–76)</span></a>
+    <a href="#chu-de-10" class="toc-item" onclick="closeToc()"><span class="toc-num">10</span><span>Điều tra, Thống kê, Kiểm kê & CSDL Quốc gia (Đ.77–80)</span></a>
+    <a href="#chu-de-11" class="toc-item" onclick="closeToc()"><span class="toc-num">11</span><span>Thời hạn, Hạn mức & Chế độ đất đặc thù (Đ.81–94)</span></a>
+    <a href="#chu-de-12" class="toc-item" onclick="closeToc()"><span class="toc-num">12</span><span>Giám sát, Thanh tra & Giải quyết tranh chấp (Đ.95–104)</span></a>
+    <a href="#chu-de-13" class="toc-item" onclick="closeToc()"><span class="toc-num">13</span><span>Sửa đổi luật liên quan, Hiệu lực & Chuyển tiếp (Đ.105–112)</span></a>
+</aside>
+
+<main class="container">
+    <div class="meta-card">
+        <h1>Luật Đất Đai Số 47/2026/QH16 (Bản Có Dấu Ký)</h1>
+        <p>Hệ thống hóa 13 Chương (112 Điều, 92 trang) theo từng chủ đề, kèm trích dẫn nguyên văn và số trang gốc để tra cứu nhanh trên điện thoại.</p>
+        <div class="meta-grid">
+            <div><strong>Thông qua & Ký</strong>21/11/2026 (CTQH Trần Thanh Mẫn)</div>
+            <div><strong>Hiệu lực chung</strong>Từ 01/07/2027</div>
+            <div><strong>Điều 108 (Công chứng)</strong>Từ 01/01/2027</div>
+            <div><strong>Bảng giá đất mới</strong>Từ 01/01/2028</div>
+        </div>
+    </div>
+
+    <!-- CHỦ ĐỀ 1 -->
+    <section class="topic-section" id="chu-de-1">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 1: Quy định chung, Phân loại đất & Các hành vi bị nghiêm cấm</h3>
+            <span class="article-range-badge">Chương I • Điều 1 – Điều 10 (Trang 1–7)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>31 khái niệm pháp lý được định nghĩa chuẩn hóa (Điều 3):</strong> Làm rõ các thuật ngữ mới và trọng yếu như <em>Đất bỏ hoang</em>, <em>Đất đang có tranh chấp</em> (khi cơ quan có thẩm quyền đã ban hành thông báo thụ lý), <em>Nhà nước cho thuê đất ngắn hạn</em>, <em>Quyền thuê trong hợp đồng thuê đất</em>, <em>Vùng phụ cận</em> (khu vực tiếp giáp/bao quanh công trình hạ tầng giao thông).</li>
+                <li><strong>Phân loại đất thành 3 nhóm lớn (Điều 9):</strong> (1) Nhóm đất nông nghiệp (đất canh tác gồm đất trồng lúa, đất trồng cây khác; đất lâm nghiệp; đất nông nghiệp khác); (2) Nhóm đất phi nông nghiệp; (3) Nhóm đất dự trữ phát triển (thay thế cách gọi đất chưa sử dụng trước đây, bao gồm cả đất đã thu hồi mà chưa giao, chưa cho thuê).</li>
+                <li><strong>Chủ thể chịu trách nhiệm trước Nhà nước (Điều 6, Điều 7):</strong> Xác định trực tiếp Chủ tịch UBND cấp xã chịu trách nhiệm đối với đất nông nghiệp công ích, đất phi nông nghiệp giao xã, đất công cộng được giao quản lý và đất dự trữ phát triển tại địa phương.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 3 (Khoản 9, 10, 19, 24, 31) – Giải thích từ ngữ trọng yếu</span>
+                <div class="citation-meta"><span class="page-tag">Trang 2–4</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>9. Đất bỏ hoang</strong> là đất đã được Nhà nước giao đất, cho thuê đất mà không đưa đất vào sử dụng liên tục trong một thời gian nhất định hoặc đất được Nhà nước giao đất, cho thuê đất để thực hiện dự án đầu tư mà chậm hoàn thành đầu tư để đưa đất vào sử dụng so với tiến độ ghi trong dự án đầu tư.</p>
+                <p><strong>10. Đất đang có tranh chấp</strong> là thửa đất, diện tích đất có tranh chấp đất đai mà đã được cơ quan có thẩm quyền giải quyết tranh chấp ban hành thông báo thụ lý giải quyết và đang trong quá trình giải quyết.</p>
+                <p><strong>19. Nhà nước cho thuê đất ngắn hạn</strong> là việc cơ quan, người có thẩm quyền cho thuê mặt bằng quỹ đất do cơ quan, tổ chức của Nhà nước quản lý để sử dụng trong thời gian ngắn theo quy định của Luật này thông qua hợp đồng thuê đất ngắn hạn mà không trao quyền sử dụng đất cho bên thuê.</p>
+                <p><strong>24. Quyền thuê trong hợp đồng thuê đất</strong> là quyền của người sử dụng đất được hình thành khi Nhà nước cho thuê đất thu tiền thuê đất hằng năm.</p>
+                <p><strong>31. Vùng phụ cận</strong> là khu vực đất có tiềm năng phát triển tiếp giáp hoặc bao quanh các công trình kết cấu hạ tầng giao thông.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 9 & Điều 10 – Phân loại đất và Các hành vi bị nghiêm cấm</span>
+                <div class="citation-meta"><span class="page-tag">Trang 6–7</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 9. Phân loại đất:</strong> Căn cứ vào mục đích sử dụng và hiện trạng sử dụng đất thuộc lãnh thổ của nước Cộng hòa xã hội chủ nghĩa Việt Nam, đất đai được phân loại như sau:</p>
+                <p>1. Nhóm đất nông nghiệp, bao gồm các loại đất: đất canh tác (gồm đất trồng lúa; đất trồng cây khác); đất lâm nghiệp; đất nông nghiệp khác;</p>
+                <p>2. Nhóm đất phi nông nghiệp, bao gồm các loại đất: đất quốc phòng; đất an ninh; đất ở; đất trụ sở cơ quan, công trình sự nghiệp; đất công cộng; đất sản xuất, kinh doanh phi nông nghiệp (gồm đất thương mại, dịch vụ; đất sản xuất phi nông nghiệp); đất tôn giáo; đất tín ngưỡng; đất phi nông nghiệp khác;</p>
+                <p>3. Nhóm đất dự trữ phát triển, bao gồm: đất chưa được xác định vào các loại đất quy định tại khoản 1 và khoản 2 Điều này và các loại đất đã thu hồi mà chưa giao, chưa cho thuê.</p>
+                <p><strong>Điều 10. Các hành vi bị nghiêm cấm trong lĩnh vực đất đai:</strong> 1. Lấn đất, chiếm đất, hủy hoại đất, bỏ hoang đất. 2. Vi phạm quy định của pháp luật về quản lý nhà nước về đất đai. 3. Vi phạm chính sách về đất đai đối với đồng bào dân tộc thiểu số. 4. Lợi dụng chức vụ, quyền hạn để làm trái quy định của pháp luật về quản lý đất đai. 5. Không cung cấp thông tin đất đai theo quy định của pháp luật. 6. Không ngăn chặn, không xử lý hành vi vi phạm pháp luật về đất đai. 7. Không thực hiện đúng quy định của pháp luật khi thực hiện quyền của người sử dụng đất. 8. Không thực hiện hoặc thực hiện không đầy đủ nghĩa vụ tài chính đối với Nhà nước. 9. Cản trở, gây khó khăn đối với việc sử dụng đất, việc thực hiện quyền của người sử dụng đất theo quy định của pháp luật. 10. Phân biệt đối xử về giới trong quản lý, sử dụng đất.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 2 -->
+    <section class="topic-section" id="chu-de-2">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 2: Sở hữu toàn dân, Phân cấp quản lý nhà nước & Chính sách dân tộc</h3>
+            <span class="article-range-badge">Chương II • Điều 11 – Điều 20 (Trang 7–14)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Cơ cấu tổ chức chính quyền địa phương 2 cấp trong quản lý đất đai (Điều 17, Điều 18):</strong> Bộ Nông nghiệp và Môi trường giúp Chính phủ thống nhất quản lý nhà nước về đất đai. Ở địa phương, thẩm quyền tập trung vào <strong>HĐND cấp tỉnh, UBND cấp tỉnh và UBND cấp xã</strong> (không còn cấp huyện trong cơ cấu thẩm quyền).</li>
+                <li><strong>Phân quyền mạnh cho UBND cấp xã (Điều 18):</strong> UBND cấp xã quyết định thu hồi đất, bồi thường, hỗ trợ, tái định cư, giao đất, cho thuê đất, công nhận QSDĐ, cho phép chuyển mục đích sử dụng đất đối với hộ gia đình, cá nhân, cộng đồng dân cư; đồng thời nhận phân cấp/ủy quyền từ UBND cấp tỉnh (nhưng không được phân cấp/ủy quyền tiếp).</li>
+                <li><strong>Cải cách thủ tục hành chính (Khoản 5 Điều 18):</strong> Thông báo bổ sung hồ sơ chỉ được thực hiện <strong>01 lần</strong>; cho phép người sử dụng đất có văn bản xin hủy quyết định chuyển mục đích/chuyển hình thức giao, thuê đất nếu chưa nộp tiền sử dụng đất/tiền thuê đất (chỉ trả phí, lệ phí đã thực hiện).</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 18 – Thẩm quyền quản lý đất đai của địa phương & Nguyên tắc thủ tục</span>
+                <div class="citation-meta"><span class="page-tag">Trang 11–13</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>1. Thẩm quyền của Hội đồng nhân dân cấp tỉnh được quy định như sau:</strong> a) Thông qua danh mục dự án, công trình phải thu hồi đất; b) Quyết định bảng giá đất, hệ số điều chỉnh giá đất định kỳ 03 năm một lần; quyết định sửa đổi, bổ sung bảng giá đất, hệ số điều chỉnh giá đất; c) Thực hiện thẩm quyền được giao quy định tại điểm i khoản 4 Điều 34, khoản 6 Điều 38, khoản 1 Điều 42 và khoản 1 Điều 56 của Luật này.</p>
+                <p><strong>2. Thẩm quyền của Ủy ban nhân dân cấp tỉnh được quy định như sau:</strong> a) Quyết định thu hồi đất, bồi thường, hỗ trợ, tái định cư, giao đất, cho thuê đất, công nhận quyền sử dụng đất, cho phép chuyển mục đích sử dụng đất, gia hạn sử dụng đất, điều chỉnh thời hạn sử dụng đất, chuyển hình thức giao đất, cho thuê đất đối với tổ chức trong nước, tổ chức tôn giáo, tổ chức tôn giáo trực thuộc, người gốc Việt Nam định cư ở nước ngoài, tổ chức kinh tế có vốn đầu tư nước ngoài, tổ chức nước ngoài có chức năng ngoại giao; giao đất, cho thuê đất đối với các dự án trên địa bàn từ 02 đơn vị hành chính cấp xã trở lên; b) Căn cứ tình hình thực tế của địa phương, quy định của pháp luật về tổ chức chính quyền địa phương, Ủy ban nhân dân cấp tỉnh được phân cấp, ủy quyền đối với các trường hợp thuộc thẩm quyền của mình và trường hợp dự án thu hồi đất có cả tổ chức, hộ gia đình, cá nhân cho Ủy ban nhân dân cấp xã.</p>
+                <p><strong>3. Thẩm quyền của Ủy ban nhân dân cấp xã được quy định như sau:</strong> a) Quyết định thu hồi đất, bồi thường, hỗ trợ, tái định cư, giao đất, cho thuê đất, công nhận quyền sử dụng đất, cho phép chuyển mục đích sử dụng đất, gia hạn sử dụng đất, điều chỉnh thời hạn sử dụng đất, chuyển hình thức giao đất, cho thuê đất đối với hộ gia đình, cá nhân, cộng đồng dân cư; b) Thực hiện thẩm quyền được Ủy ban nhân dân cấp tỉnh phân cấp, ủy quyền và không được phân cấp, ủy quyền tiếp nhiệm vụ, quyền hạn mà mình được phân cấp, ủy quyền.</p>
+                <p><strong>5. đ)</strong> Trong quá trình thực hiện thủ tục hành chính đối với trường hợp đã được cơ quan có thẩm quyền ban hành quyết định cho phép chuyển mục đích sử dụng đất, chuyển hình thức giao đất, cho thuê đất và thông báo nộp tiền sử dụng đất, tiền thuê đất nhưng chưa nộp, nếu có văn bản đề nghị không tiếp tục thực hiện thủ tục hành chính thì cơ quan đã ban hành quyết định, thông báo thực hiện hủy quyết định, điều chỉnh thông báo đã ban hành. Người sử dụng đất tiếp tục sử dụng đất theo mục đích, hình thức giao đất, cho thuê đất trước đó và có trách nhiệm trả phí, lệ phí mà cơ quan giải quyết thủ tục hành chính đã thực hiện;</p>
+                <p><strong>5. e)</strong> Cơ quan, người có thẩm quyền giải quyết thủ tục hành chính không được yêu cầu cung cấp thành phần hồ sơ giải quyết thủ tục hành chính mà các thông tin trong thành phần hồ sơ đã có trong cơ sở dữ liệu quốc gia về đất đai được công bố, trừ trường hợp không khai thác được thông tin hoặc thông tin khai thác được không đầy đủ, không chính xác; việc thông báo cung cấp bổ sung hồ sơ (nếu có) chỉ được thực hiện 01 lần;</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 3 -->
+    <section class="topic-section" id="chu-de-3">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 3: Quyền, Nghĩa vụ của người sử dụng đất & Điều kiện giao dịch, tách/hợp thửa</h3>
+            <span class="article-range-badge">Chương III • Điều 21 – Điều 29 (Trang 14–28)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Quyền đối với đất thuê trả tiền hằng năm (Điều 25, Điều 29):</strong> Người sử dụng đất được bán/cho thuê/thế chấp tài sản gắn liền với đất và <strong>quyền thuê trong hợp đồng thuê đất</strong> (điều kiện bán quyền thuê là đã ứng trước tiền bồi thường, hỗ trợ, tái định cư mà chưa khấu trừ hết vào tiền thuê đất phải nộp).</li>
+                <li><strong>Chuyển đổi linh hoạt hình thức thuê đất (Khoản 15 Điều 27):</strong> Cho phép chuyển qua lại hai chiều giữa thuê đất trả tiền hằng năm và thuê đất trả tiền một lần cho cả thời gian thuê (nếu là chủ đầu tư hạ tầng chuyển từ một lần sang hằng năm phải có sự đồng thuận của toàn bộ nhà đầu tư thứ cấp).</li>
+                <li><strong>Điều kiện tách thửa, hợp thửa (Khoản 4 Điều 26):</strong> Đáng chú ý, việc <strong>hợp thửa đất trong khu dân cư hiện hữu không bắt buộc cùng loại đất, hình thức giao đất, cho thuê đất và thời hạn sử dụng đất</strong>.</li>
+                <li><strong>Mở rộng phạm vi chuyển đổi đất nông nghiệp (Khoản 3 Điều 28):</strong> Cá nhân được chuyển đổi quyền sử dụng đất nông nghiệp trong cùng <strong>đơn vị hành chính cấp tỉnh</strong> (thay vì cấp xã như trước đây) và được miễn thuế TNCN, lệ phí trước bạ.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 26 (Khoản 4) – Điều kiện tách thửa đất, hợp thửa đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 21</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>4. Người sử dụng đất được tách thửa đất, hợp thửa đất khi bảo đảm các điều kiện sau đây:</strong></p>
+                <p>a) Có giấy chứng nhận về quyền sử dụng đất hoặc đủ điều kiện được cấp Giấy chứng nhận, trừ trường hợp tách thửa đất, hợp thửa đất để hoán đổi vị trí theo phương án sử dụng đất được phê duyệt quy định tại khoản 2 Điều 84 của Luật này;</p>
+                <p>b) Còn thời hạn sử dụng đất; đất không có tranh chấp, quyền sử dụng đất không bị kê biên hoặc áp dụng biện pháp khẩn cấp tạm thời; bảo đảm có lối đi vào thửa đất;</p>
+                <p>c) Việc tách thửa đất phải đáp ứng diện tích tối thiểu và điều kiện cụ thể theo quy định của Ủy ban nhân dân cấp tỉnh; trường hợp phân chia quyền sử dụng đất theo bản án, quyết định của Tòa án đã có hiệu lực pháp luật mà không bảo đảm diện tích tối thiểu và điều kiện tách thửa thì không thực hiện tách thửa, trừ trường hợp bản án, quyết định của Tòa án có hiệu lực pháp luật trước ngày 01 tháng 8 năm 2024;</p>
+                <p>d) Việc hợp thửa đất trong khu dân cư hiện hữu không bắt buộc cùng loại đất, hình thức giao đất, cho thuê đất và thời hạn sử dụng đất;</p>
+                <p>đ) Điều kiện tách thửa đất quy định tại khoản này không áp dụng khi Nhà nước thu hồi một phần thửa đất hoặc nhận chuyển quyền sử dụng một phần thửa đất để thực hiện dự án phát triển kinh tế - xã hội đã được Nhà nước chấp thuận.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 28 (Khoản 1, 3, 6, 7) & Điều 29 (Khoản 4) – Điều kiện giao dịch QSDĐ và quyền thuê</span>
+                <div class="citation-meta"><span class="page-tag">Trang 25–28</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 28.1:</strong> Người sử dụng đất được thực hiện các quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, tặng cho, thế chấp quyền sử dụng đất, góp vốn bằng quyền sử dụng đất khi có đủ các điều kiện sau đây: a) Có giấy chứng nhận về quyền sử dụng đất... b) Đất không có tranh chấp hoặc tranh chấp đã được giải quyết... c) Quyền sử dụng đất không bị cơ quan, người có thẩm quyền yêu cầu tạm dừng, dừng việc thực hiện chuyển quyền... theo quy định của pháp luật về tố tụng hình sự; d) Quyền sử dụng đất không bị áp dụng biện pháp bảo đảm, biện pháp cưỡng chế hoặc áp dụng biện pháp khác để bảo đảm thi hành án... đ) Trong thời hạn sử dụng đất; e) Quyền sử dụng đất không bị áp dụng biện pháp khẩn cấp tạm thời theo quy định của pháp luật.</p>
+                <p><strong>Điều 28.3:</strong> Cá nhân sử dụng đất nông nghiệp đáp ứng các điều kiện quy định tại khoản 1 Điều này thì được chuyển đổi quyền sử dụng đất nông nghiệp trong cùng đơn vị hành chính cấp tỉnh cho cá nhân khác, không phải nộp thuế thu nhập từ việc chuyển đổi quyền sử dụng đất và không phải nộp lệ phí trước bạ.</p>
+                <p><strong>Điều 28.6:</strong> Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp để sản xuất, kinh doanh nông nghiệp phải có phương án sử dụng đất được Ủy ban nhân dân cấp tỉnh chấp thuận, trừ trường hợp thực hiện dự án đầu tư theo quy định của pháp luật.</p>
+                <p><strong>Điều 28.7:</strong> Cá nhân không trực tiếp sản xuất nông nghiệp nhận chuyển nhượng, nhận tặng cho quyền sử dụng đất trồng lúa quá hạn mức giao đất theo quy định của pháp luật về đất đai thì phải thành lập tổ chức kinh tế, trừ trường hợp người nhận tặng cho là người thuộc hàng thừa kế.</p>
+                <p><strong>Điều 29.4:</strong> Tổ chức kinh tế, cá nhân, người gốc Việt Nam định cư ở nước ngoài, tổ chức kinh tế có vốn đầu tư nước ngoài được Nhà nước cho thuê đất thu tiền thuê đất hằng năm được bán tài sản gắn liền với đất và quyền thuê trong hợp đồng thuê đất khi có đủ các điều kiện sau đây: a) Các điều kiện quy định tại khoản 1 Điều này; b) Đã ứng trước tiền bồi thường, hỗ trợ, tái định cư mà chưa khấu trừ hết vào tiền thuê đất phải nộp.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 4 -->
+    <section class="topic-section" id="chu-de-4">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 4: Quy hoạch và Kế hoạch sử dụng đất</h3>
+            <span class="article-range-badge">Chương IV • Điều 30 – Điều 32 (Trang 28–29)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Tinh giản hệ thống quy hoạch sử dụng đất:</strong> Bỏ quy hoạch sử dụng đất cấp tỉnh độc lập (tích hợp chỉ tiêu và định hướng sử dụng đất vào Quy hoạch tỉnh theo Luật Quy hoạch, đồng thời bãi bỏ tại Điều 106).</li>
+                <li><strong>Hệ thống quy hoạch chỉ gồm:</strong> Quy hoạch sử dụng đất quốc gia, quy hoạch sử dụng đất quốc phòng, quy hoạch sử dụng đất an ninh, nội dung sử dụng đất trong quy hoạch tỉnh, và <strong>Kế hoạch sử dụng đất cấp xã</strong> (là một nội dung để thực hiện quy hoạch chung xã).</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn toàn văn Điều 30, Điều 31, Điều 32 – Quy hoạch và Kế hoạch sử dụng đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 28–29</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 30. Nguyên tắc lập quy hoạch sử dụng đất</strong></p>
+                <p>1. Việc lập, thẩm định, quyết định hoặc phê duyệt, công bố, cung cấp thông tin, thực hiện, đánh giá và điều chỉnh quy hoạch sử dụng đất quốc gia, quy hoạch sử dụng đất quốc phòng, quy hoạch sử dụng đất an ninh thực hiện theo quy định của pháp luật về quy hoạch.</p>
+                <p>2. Nội dung sử dụng đất trong quy hoạch tỉnh thể hiện chỉ tiêu sử dụng đất do quy hoạch sử dụng đất quốc gia phân bổ và định hướng sử dụng đất của tỉnh, thành phố thực hiện theo quy định của pháp luật về quy hoạch.</p>
+                <p><strong>Điều 31. Quy hoạch sử dụng đất quốc gia, quy hoạch sử dụng đất quốc phòng, quy hoạch sử dụng đất an ninh</strong></p>
+                <p>1. Quy hoạch sử dụng đất quốc gia, quy hoạch sử dụng đất quốc phòng và quy hoạch sử dụng đất an ninh thực hiện theo quy định của pháp luật về quy hoạch và Luật này.</p>
+                <p>2. Thủ tướng Chính phủ quyết định việc phân bổ chỉ tiêu sử dụng đất trong quy hoạch sử dụng đất quốc gia đến từng đơn vị hành chính cấp tỉnh. Bộ Nông nghiệp và Môi trường có trách nhiệm chủ trì giúp Thủ tướng Chính phủ phân bổ chỉ tiêu sử dụng đất trong quy hoạch sử dụng đất quốc gia.</p>
+                <p>3. Bộ Quốc phòng, Bộ Công an chủ trì, phối hợp với Ủy ban nhân dân cấp tỉnh trong quá trình lập quy hoạch sử dụng đất quốc phòng, quy hoạch sử dụng đất an ninh bảo đảm phù hợp với yêu cầu phát triển kinh tế - xã hội, củng cố quốc phòng, an ninh; rà soát, xác định vị trí, diện tích, ranh giới đất sử dụng vào mục đích quốc phòng, an ninh; xác định vị trí, diện tích, ranh giới đất quốc phòng, đất an ninh không còn nhu cầu sử dụng để bàn giao cho địa phương quản lý, sử dụng.</p>
+                <p><strong>Điều 32. Kế hoạch sử dụng đất cấp xã</strong></p>
+                <p>Kế hoạch sử dụng đất cấp xã là một nội dung để thực hiện quy hoạch chung xã, được cập nhật các nội dung của quy hoạch tỉnh, quy hoạch đô thị và nông thôn, quy hoạch ngành có sử dụng đất để theo dõi việc quản lý, sử dụng đất của địa phương.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 5 -->
+    <section class="topic-section" id="chu-de-5">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 5: Thu hồi đất, Trưng dụng đất & Phát triển, Quản lý, Khai thác quỹ đất</h3>
+            <span class="article-range-badge">Chương V • Điều 33 – Điều 40 (Trang 29–38)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Cơ chế thu hồi đất phần diện tích còn lại khi thỏa thuận đạt trên 75% (Điểm i Khoản 4 Điều 34):</strong> Đối với dự án nhận chuyển quyền sử dụng đất đã hết thời hạn hoàn thành (hoặc hết gia hạn) mà nhà đầu tư đã thỏa thuận nhận chuyển quyền được <strong>trên 75% diện tích đất và trên 75% số lượng người sử dụng đất</strong> thì HĐND cấp tỉnh xem xét, thông qua việc thu hồi phần diện tích đất còn lại để giao đất, cho thuê đất cho chủ đầu tư.</li>
+                <li><strong>Mở rộng các dự án kinh tế được thu hồi đất (Khoản 4 Điều 34):</strong> Bổ sung khu công nghệ số tập trung, cụm/khu công nghiệp sáng tạo văn hóa, khu thương mại tự do, trung tâm tài chính quốc tế, dự án vùng phụ cận các điểm kết nối giao thông và các tuyến giao thông có tiềm năng phát triển (TOD).</li>
+                <li><strong>Rút ngắn quy trình & Hiệu lực thông báo thu hồi đất (Điều 38):</strong> Hiệu lực thông báo thu hồi đất là <strong>12 tháng</strong> (gia hạn tối đa 12 tháng). Cho phép ban hành quyết định thu hồi đất <strong>trước khi phê duyệt phương án bồi thường</strong> nếu không phải bố trí tái định cư, đã niêm yết công khai phương án và thuộc 3 trường hợp: dự án quan trọng quốc gia/đầu tư công khẩn cấp; được trên 75% người sử dụng đất đồng ý; hoặc người dân tự nguyện bàn giao mặt bằng.</li>
+                <li><strong>Khai thác quỹ đất ngắn hạn (Điều 40):</strong> Tổ chức phát triển quỹ đất được khai thác quỹ đất quản lý bằng hình thức <strong>cho thuê đất ngắn hạn</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 34 (Khoản 4) – Thu hồi đất thực hiện dự án phát triển kinh tế, chỉnh trang đô thị</span>
+                <div class="citation-meta"><span class="page-tag">Trang 32–33</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>4. Thực hiện dự án phát triển kinh tế, dự án xây dựng, chỉnh trang đô thị, nông thôn, bao gồm:</strong></p>
+                <p>a) Thực hiện dự án khu công nghiệp, cụm công nghiệp; khu công nghệ cao; khu nông nghiệp ứng dụng công nghệ cao; khu công nghệ số tập trung; cụm, khu công nghiệp sáng tạo văn hóa; khu lâm nghiệp ứng dụng công nghệ cao; khu phi thuế quan trong khu kinh tế; dự án trong khu thương mại tự do, dự án trong trung tâm tài chính quốc tế;</p>
+                <p>b) Thực hiện dự án khu sản xuất, chế biến nông sản, lâm sản, thủy sản tập trung, đồng bộ về kết cấu hạ tầng dùng chung từ khâu sản xuất đến chế biến nông sản, lâm sản, thủy sản phục vụ trên phạm vi liên xã, liên tỉnh hoặc liên vùng; dự án trồng, bảo tồn gen cây thuốc để phát triển dược liệu y học cổ truyền;</p>
+                <p>c) Thực hiện hoạt động lấn biển;</p>
+                <p>d) Hoạt động khai thác khoáng sản đã được cơ quan nhà nước có thẩm quyền cấp phép; hạng mục công trình phục vụ cho việc khai thác, chế biến khoáng sản gắn với khu vực khai thác và hành lang bảo vệ an toàn cho việc khai thác được xác định trong khu vực thực hiện dự án đầu tư khai thác khoáng sản theo quy định của pháp luật về địa chất và khoáng sản;</p>
+                <p>đ) Dự án vùng phụ cận các điểm kết nối giao thông và các tuyến giao thông có tiềm năng phát triển;</p>
+                <p>e) Thu hồi đất để cho thuê đất tiếp tục sản xuất, kinh doanh đối với trường hợp tổ chức đang sử dụng đất mà Nhà nước thu hồi đất vì mục đích quốc phòng, an ninh, phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng;</p>
+                <p>g) Dự án đầu tư xây dựng khu đô thị theo quy định của pháp luật về xây dựng để xây dựng mới hoặc cải tạo, chỉnh trang đô thị; dự án khu dân cư nông thôn;</p>
+                <p>h) Dự án đầu tư cải tạo, xây dựng lại nhà chung cư, trừ trường hợp góp quyền sử dụng đất hoặc nhận chuyển nhượng quyền sử dụng đất để thực hiện dự án đầu tư cải tạo, xây dựng lại nhà chung cư theo quy định của pháp luật về nhà ở;</p>
+                <p>i) Trường hợp sử dụng đất để thực hiện dự án thông qua nhận chuyển quyền sử dụng đất đã hết thời hạn phải hoàn thành việc nhận chuyển quyền sử dụng đất hoặc hết thời gian gia hạn phải hoàn thành việc nhận chuyển quyền sử dụng đất mà đã nhận chuyển quyền sử dụng đất được trên 75% diện tích đất và trên 75% số lượng người sử dụng đất thì Hội đồng nhân dân cấp tỉnh xem xét, thông qua việc thu hồi phần diện tích đất còn lại để giao đất, cho thuê đất cho chủ đầu tư;</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 35, Điều 36 & Điều 38 (Khoản 2, 3, 4, 5, 6) – Căn cứ, Vi phạm và Trình tự thu hồi đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 33–37</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 36.7 (Thu hồi do bỏ hoang đất nông nghiệp):</strong> Đất nông nghiệp mà không được sử dụng liên tục trong thời gian 24 tháng và đã bị xử phạt vi phạm hành chính về hành vi này mà không đưa đất vào sử dụng theo thời hạn ghi trong quyết định xử phạt vi phạm hành chính, trừ trường hợp được giao đất, cho thuê đất để thực hiện dự án đầu tư theo quy định của pháp luật về đầu tư.</p>
+                <p><strong>Điều 38.2:</strong> Trong thời hạn quy định tại phương án bồi thường, hỗ trợ, tái định cư đã được phê duyệt, cơ quan, đơn vị, tổ chức thực hiện bồi thường phải chi trả tiền bồi thường, hỗ trợ cho người có đất thu hồi, chủ sở hữu tài sản. Trường hợp chậm chi trả thì người có đất thu hồi, chủ sở hữu tài sản được thanh toán thêm một khoản tiền bằng mức tiền chậm nộp theo quy định của Luật Quản lý thuế tính trên số tiền chậm trả và thời gian chậm trả.</p>
+                <p><strong>Điều 38.3:</strong> Giá đất tính tiền bồi thường về đất và giá đất tính tiền sử dụng đất, tiền thuê đất để thực hiện bồi thường, hỗ trợ bằng giao đất, cho thuê đất được xác định tại thời điểm phê duyệt phương án bồi thường, hỗ trợ, tái định cư. Trường hợp phải điều chỉnh phương án bồi thường, hỗ trợ, tái định cư thì áp dụng giá đất, giá tài sản có lợi hơn cho người có đất thu hồi, chủ sở hữu tài sản.</p>
+                <p><strong>Điều 38.4:</strong> Hiệu lực của thông báo thu hồi đất là 12 tháng tính từ ngày ban hành thông báo thu hồi đất. Trường hợp thông báo thu hồi đất hết hiệu lực mà chưa ban hành quyết định thu hồi đất và dự án tiếp tục triển khai thực hiện thì cơ quan có thẩm quyền thu hồi đất phải gia hạn hiệu lực của thông báo thu hồi đất. Thời hạn gia hạn hiệu lực của thông báo thu hồi đất không quá thời hạn quy định tại khoản này.</p>
+                <p><strong>Điều 38.5:</strong> Trường hợp thu hồi đất mà không phải bố trí tái định cư và phương án bồi thường, hỗ trợ, tái định cư đã được niêm yết công khai thì được thực hiện quyết định thu hồi đất trước khi phê duyệt phương án bồi thường, hỗ trợ, tái định cư đối với các trường hợp sau đây: a) Dự án quan trọng quốc gia, dự án đầu tư công khẩn cấp theo quy định của pháp luật về ngân sách nhà nước; b) Dự án được trên 75% người sử dụng đất đồng ý thu hồi đất trước khi phê duyệt phương án bồi thường, hỗ trợ, tái định cư; c) Người sử dụng đất tự nguyện bàn giao mặt bằng trước khi phê duyệt phương án bồi thường, hỗ trợ, tái định cư.</p>
+                <p><strong>Điều 38.6:</strong> Trường hợp thu hồi đất thực hiện dự án công trình kết cấu hạ tầng giao thông mà có khai thác quỹ đất vùng phụ cận thì vùng phụ cận phải được xác định trong văn bản chấp thuận, quyết định chủ trương đầu tư của dự án đó. Phạm vi cụ thể vùng phụ cận do Hội đồng nhân dân cấp tỉnh quyết định phù hợp với từng dự án.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 6 -->
+    <section class="topic-section" id="chu-de-6">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 6: Bồi thường, Hỗ trợ & Tái định cư khi Nhà nước thu hồi đất</h3>
+            <span class="article-range-badge">Chương VI • Điều 41 – Điều 48 (Trang 38–45)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Đa dạng hóa hình thức bồi thường & Cơ chế hoán đổi đất ở (Điều 41):</strong> Bồi thường bằng đất cùng mục đích, đất khác mục đích, nhà ở hoặc bằng tiền. Đặc biệt, người có đất ở thu hồi có quyền đề nghị <strong>hoán đổi phần diện tích đất ở bị thu hồi sang phần diện tích đất nông nghiệp, đất phi nông nghiệp còn lại của thửa đất</strong> hoặc thửa đất khác của mình trong địa bàn cấp xã.</li>
+                <li><strong>Bồi thường phần diện tích còn lại sau khi thu hồi 75% (Khoản 3 Điều 42):</strong> Nếu giá bồi thường theo phương án thấp hơn mức trung bình của giá đất chủ đầu tư đã thỏa thuận trước đó, người bị thu hồi được nhận thêm khoản chênh lệch để bằng mức trung bình (chủ đầu tư ứng trước và tính vào chi phí dự án).</li>
+                <li><strong>Hỗ trợ phục hồi sinh kế ít nhất 03 năm (Khoản 5 Điều 46):</strong> Đơn vị bồi thường phải dự kiến kinh phí hỗ trợ phục hồi sinh kế ít nhất 03 năm sau thu hồi đất, gửi vào ngân hàng thương mại nhà nước chi phối; hằng năm UBND cấp xã khảo sát thu nhập để chi trả cho người bị giảm thu nhập, mất việc làm.</li>
+                <li><strong>Tái định cư tại chỗ & Suất tái định cư tối thiểu (Điều 47, Điều 48):</strong> Thu hồi đất ở làm khu đô thị/nhà ở thì được bố trí tái định cư tại chỗ (tạm cư trong lúc chờ). Bắt buộc hoàn thành tái định cư/tạm cư trước khi cưỡng chế.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 41 (Khoản 2, 4, 7, 9) & Điều 42 (Khoản 3) – Nguyên tắc bồi thường & Bù chênh lệch</span>
+                <div class="citation-meta"><span class="page-tag">Trang 39–41</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 41.2:</strong> Việc bồi thường về đất được thực hiện bằng việc giao đất, cho thuê đất có cùng mục đích sử dụng với loại đất thu hồi; trường hợp không có đất cùng mục đích để bồi thường mà địa phương có điều kiện về quỹ đất, quỹ nhà ở và người có đất thu hồi có đề nghị thì được bồi thường bằng đất khác mục đích sử dụng với loại đất thu hồi hoặc bằng nhà ở; trường hợp không có đất, không có nhà ở để bồi thường thì được bồi thường bằng tiền, trừ trường hợp thu hồi đất ở, nhà ở; trường hợp có quỹ đất, có quỹ nhà ở nhưng người có đất thu hồi không có nhu cầu nhận đất, nhận nhà ở thì được bồi thường bằng tiền.</p>
+                <p><strong>Điều 41.4:</strong> Việc cưỡng chế thực hiện quyết định thu hồi đất đối với trường hợp phải bố trí tái định cư chỉ được thực hiện sau khi đã bố trí tái định cư hoặc bố trí tạm cư cho người có đất thu hồi theo phương án bồi thường, hỗ trợ, tái định cư đã được phê duyệt. Kinh phí, thời gian tạm cư phải được thể hiện rõ trong phương án bồi thường, hỗ trợ, tái định cư.</p>
+                <p><strong>Điều 41.7:</strong> Trường hợp Nhà nước giao đất có thu tiền sử dụng đất, cho thuê đất, nếu chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ, tái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được phê duyệt thì được ngân sách nhà nước hoàn trả toàn bộ bằng hình thức trừ vào tiền sử dụng đất, tiền thuê đất phải nộp của dự án đó nhưng không vượt quá tiền sử dụng đất, tiền thuê đất phải nộp; số tiền còn lại (nếu có) được tính vào chi phí đầu tư của dự án.</p>
+                <p><strong>Điều 41.9:</strong> Trường hợp Nhà nước thu hồi đất quy định tại Điều 33 và Điều 34 của Luật này mà người có đất ở thu hồi có đề nghị thì được hoán đổi phần diện tích đất ở bị thu hồi sang phần diện tích đất nông nghiệp, đất phi nông nghiệp còn lại của thửa đất sau thu hồi hoặc sang phần diện tích của thửa đất khác thuộc quyền sử dụng của mình trong địa bàn cấp xã nơi có đất thu hồi theo quy định của Chính phủ.</p>
+                <p><strong>Điều 42.3:</strong> Trường hợp thu hồi đất đối với dự án nhận chuyển quyền sử dụng đất quy định tại điểm i khoản 4 Điều 34 của Luật này mà số tiền theo phương án bồi thường, hỗ trợ, tái định cư tính trên một đơn vị diện tích đất thấp hơn mức trung bình của giá đất đã thỏa thuận thì người có đất thu hồi được nhận thêm số tiền còn thiếu so với mức trung bình đó. Chủ đầu tư có trách nhiệm ứng trước kinh phí để trả số tiền theo phương án bồi thường, hỗ trợ, tái định cư và số tiền chênh lệch trả cho người có đất thu hồi quy định tại khoản này; số tiền chênh lệch này được tính vào chi phí đầu tư của dự án.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 46 (Khoản 5) & Điều 48 (Khoản 1, 2, 3, 4) – Hỗ trợ phục hồi sinh kế & Tái định cư</span>
+                <div class="citation-meta"><span class="page-tag">Trang 43–45</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 46.5. a):</strong> Khi lập phương án bồi thường, hỗ trợ, tái định cư, trên cơ sở xác định thu nhập từ việc sử dụng đất, việc làm của người có đất thu hồi, đối tượng chính sách xã hội, đơn vị, tổ chức thực hiện nhiệm vụ bồi thường, hỗ trợ, tái định cư phải dự kiến kinh phí hỗ trợ phục hồi sinh kế cho người có đất thu hồi trong thời gian ít nhất 03 năm sau thời điểm có quyết định thu hồi đất;</p>
+                <p><strong>Điều 48.1. a):</strong> Hộ gia đình, cá nhân, người gốc Việt Nam định cư ở nước ngoài đủ điều kiện được bồi thường về đất ở mà thuộc trường hợp thu hồi toàn bộ diện tích đất ở hoặc phần diện tích đất ở còn lại của thửa đất sau khi thu hồi không đáp ứng yêu cầu về điều kiện, diện tích tối thiểu tách thửa đất ở theo quy định của Ủy ban nhân dân cấp tỉnh thì được bồi thường bằng giao đất ở hoặc nhà ở tại khu tái định cư hoặc tại địa điểm khác;</p>
+                <p><strong>Điều 48.2:</strong> Người có đất ở thu hồi để thực hiện dự án đầu tư xây dựng khu đô thị, dự án khu dân cư nông thôn, dự án đầu tư xây dựng nhà ở thì được bồi thường bằng đất ở hoặc nhà ở tại chỗ; trong thời gian chờ bố trí đất ở hoặc nhà ở tại chỗ thì được bố trí tạm cư.</p>
+                <p><strong>Điều 48.3:</strong> Người được bố trí tái định cư được ghi nợ tiền sử dụng đất khi được giao đất tái định cư nếu có nhu cầu ghi nợ.</p>
+                <p><strong>Điều 48.4:</strong> Trường hợp người có đất ở thu hồi mà phải di chuyển chỗ ở và được bồi thường bằng giao đất ở hoặc nhà ở tái định cư nhưng tiền bồi thường về đất ở không đủ so với giá trị của 01 suất tái định cư tối thiểu thì được Nhà nước hỗ trợ khoản tiền còn thiếu để đủ tiền được giao 01 suất tái định cư tối thiểu.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 7 -->
+    <section class="topic-section" id="chu-de-7">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 7: Giao đất, Cho thuê đất, Chuyển mục đích & Cơ chế Đấu giá, Đấu thầu, Thỏa thuận</h3>
+            <span class="article-range-badge">Chương VII • Điều 49 – Điều 59 (Trang 46–53)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Phân định rõ 4 phương thức tiếp cận đất đai thực hiện dự án:</strong>
+                    <br>1. <em>Không đấu giá, không đấu thầu (Điều 55):</em> Dự án miễn tiền sử dụng/thuê đất cả thời gian; đầu tư công, PPP; nhà ở cho thuê; dự án năng lượng/du lịch ở vùng đặc biệt khó khăn; nhà đầu tư được chấp thuận khi chỉ có 01 nhà đầu tư đáp ứng mời quan tâm; phần đất Nhà nước thu hồi sau khi thỏa thuận >75%; đất công xen kẹt không tách được thành dự án độc lập (Khoản 2 Điều 58); hoặc trường hợp đấu giá đất 2 lần không thành (Khoản 3 Điều 57).
+                    <br>2. <em>Đấu thầu lựa chọn nhà đầu tư (Điều 56):</em> Dự án khu đô thị, khu dân cư nông thôn quy mô lớn, tính chất phức tạp thuộc danh mục HĐND cấp tỉnh quyết định, hoặc dự án phải đấu thầu theo pháp luật chuyên ngành.
+                    <br>3. <em>Đấu giá quyền sử dụng đất (Điều 57):</em> Quỹ đất sạch do Nhà nước thu hồi/quản lý không thuộc diện không đấu giá hoặc đấu thầu.
+                    <br>4. <em>Nhận chuyển quyền hoặc đang có quyền sử dụng đất (Điều 58):</em> Với <strong>dự án nhà ở thương mại</strong>, chỉ được nhận chuyển quyền sử dụng <strong>đất ở</strong>; nếu đang có quyền sử dụng <strong>đất ở hoặc đất ở và đất khác</strong> thì được đề xuất làm dự án nhà ở thương mại.
+                </li>
+                <li><strong>Miễn xin phép và miễn tiền chuyển mục đích về lại đất ở (Khoản 4, 5 Điều 54):</strong> Đất có nguồn gốc là đất ở đã chuyển sang mục đích khác, hoặc đất phi nông nghiệp không phải đất ở có thời hạn ổn định lâu dài của hộ gia đình/cá nhân phù hợp quy hoạch khi chuyển thành đất ở thì <strong>không phải xin phép và không phải nộp tiền sử dụng đất</strong>.</li>
+            </ul>
+        </div>
+
+        <table class="key-point-table">
+            <thead>
+                <tr>
+                    <th style="width:25%">Phương thức tiếp cận đất</th>
+                    <th style="width:20%">Căn cứ pháp lý</th>
+                    <th>Điều kiện & Phạm vi áp dụng chính</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Giao/Thuê đất không đấu giá, không đấu thầu</strong></td>
+                    <td>Điều 55; Khoản 3 Điều 57; Khoản 2 Điều 58</td>
+                    <td>Miễn tiền SDĐ/thuê đất cả thời gian; dự án PPP; nhà ở cho thuê; dự án năng lượng/du lịch vùng ĐBKK; chỉ có 01 NĐT đáp ứng mời quan tâm; phần đất <25% thu hồi theo Điều 34.4.i; đất công xen kẹt; đấu giá 2 lần không thành.</td>
+                </tr>
+                <tr>
+                    <td><strong>Đấu thầu lựa chọn nhà đầu tư</strong></td>
+                    <td>Điều 56</td>
+                    <td>Dự án khu đô thị, khu dân cư nông thôn quy mô lớn, phức tạp, tạo điểm nhấn thuộc danh mục HĐND tỉnh quyết định; hoặc dự án phải đấu thầu theo luật quản lý ngành, lĩnh vực.</td>
+                </tr>
+                <tr>
+                    <td><strong>Đấu giá quyền sử dụng đất</strong></td>
+                    <td>Điều 57</td>
+                    <td>Quỹ đất đã thu hồi hoặc đất do cơ quan, tổ chức Nhà nước quản lý không thuộc diện Điều 55 và Điều 56; giao đất ở cho cá nhân (trừ đối tượng chính sách tại Điều 55.3).</td>
+                </tr>
+                <tr>
+                    <td><strong>Thỏa thuận nhận chuyển quyền / Đang có QSDĐ</strong></td>
+                    <td>Điều 58</td>
+                    <td>Dự án không thuộc diện thu hồi đất hoặc NĐT tự nguyện thỏa thuận. Với <strong>Nhà ở thương mại</strong>: chỉ được nhận chuyển nhượng <em>đất ở</em>; hoặc NĐT đang có sẵn <em>đất ở</em> hoặc <em>đất ở và đất khác</em>.</td>
+                </tr>
+                <tr>
+                    <td><strong>Bàn giao mặt bằng không giao/thuê đất</strong></td>
+                    <td>Điều 59</td>
+                    <td>Nhà thầu thi công dự án vốn ngân sách/đầu tư công bàn giao lại cho Nhà nước; hoặc NĐT thực hiện hợp đồng PPP loại <strong>BTO, BTL, BT</strong>.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 54 (Khoản 1, 4, 5) – Chuyển mục đích sử dụng đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 48</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>1. Các trường hợp chuyển mục đích sử dụng đất phải được cơ quan nhà nước có thẩm quyền cho phép bao gồm:</strong> a) Chuyển đất trồng lúa sang loại đất khác; đất lâm nghiệp sang loại đất khác; b) Chuyển đất nông nghiệp sang đất phi nông nghiệp; c) Chuyển đất phi nông nghiệp được Nhà nước giao đất không thu tiền sử dụng đất sang loại đất khác trong nhóm đất phi nông nghiệp được Nhà nước giao đất có thu tiền sử dụng đất hoặc cho thuê đất; d) Chuyển các loại đất trong nhóm đất phi nông nghiệp không phải là đất ở sang đất ở, sang đất sản xuất, kinh doanh phi nông nghiệp, trừ trường hợp quy định tại khoản 4 và khoản 5 Điều này.</p>
+                <p><strong>4.</strong> Trường hợp sử dụng đất có nguồn gốc là đất ở đã chuyển sang sử dụng vào mục đích khác mà nay có nhu cầu chuyển lại thành đất ở thì không phải xin phép chuyển mục đích sử dụng đất và không phải nộp tiền sử dụng đất.</p>
+                <p><strong>5.</strong> Trường hợp hộ gia đình, cá nhân sử dụng đất có nguồn gốc là đất phi nông nghiệp không phải là đất ở có thời hạn sử dụng đất ổn định lâu dài theo quy định của pháp luật mà nay có nhu cầu chuyển thành đất ở và phù hợp với quy hoạch thì không phải xin phép chuyển mục đích sử dụng đất và không phải nộp tiền sử dụng đất khi chuyển mục đích sử dụng đất.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 58 – Dự án thông qua nhận chuyển quyền sử dụng đất hoặc đang có quyền sử dụng đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 52–53</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>1.</strong> Việc sử dụng đất để thực hiện dự án phát triển kinh tế - xã hội thông qua nhận chuyển quyền sử dụng đất hoặc đang có quyền sử dụng đất đồng thời nhận chuyển quyền sử dụng đất mà có văn bản chấp thuận của Ủy ban nhân dân cấp tỉnh thuộc một trong các trường hợp sau đây:</p>
+                <p>a) Thực hiện dự án không thuộc trường hợp thu hồi đất để phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng;</p>
+                <p>b) Không sử dụng vốn ngân sách nhà nước và thuộc trường hợp thu hồi đất để phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng mà nhà đầu tư lựa chọn nhận chuyển quyền sử dụng đất, không đề xuất thu hồi đất;</p>
+                <p>c) Đối với trường hợp sử dụng đất để thực hiện dự án đầu tư xây dựng nhà ở thương mại thì chỉ được nhận chuyển quyền sử dụng đất ở.</p>
+                <p><strong>2.</strong> Trường hợp trong khu vực đất thực hiện theo quy định tại khoản 1 Điều này có diện tích đất do cơ quan, tổ chức của Nhà nước quản lý nhưng không tách được thành dự án độc lập thì diện tích đất do cơ quan, tổ chức của Nhà nước quản lý được đưa vào tổng diện tích đất để lập dự án và được Nhà nước thu hồi để giao đất, cho thuê đất cho nhà đầu tư thực hiện dự án không đấu giá quyền sử dụng đất, không đấu thầu lựa chọn nhà đầu tư thực hiện dự án đầu tư có sử dụng đất.</p>
+                <p><strong>4.</strong> Người đang có quyền sử dụng đất có đề xuất dự án đầu tư nếu thuộc trường hợp thu hồi đất để phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng mà phù hợp với quy hoạch và có đề nghị chuyển mục đích sử dụng đất, được cơ quan nhà nước có thẩm quyền chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư, giao chủ đầu tư theo quy định của pháp luật thì được sử dụng đất để thực hiện dự án đầu tư mà Nhà nước không thực hiện thu hồi đất theo quy định của Luật này.</p>
+                <p>Trường hợp người đang có quyền sử dụng đất ở hoặc đất ở và đất khác có đề xuất dự án đầu tư nhà ở thương mại phù hợp với quy hoạch, có đề nghị chuyển mục đích sử dụng đất mà được cơ quan nhà nước có thẩm quyền chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư theo quy định của pháp luật về đầu tư thì được sử dụng đất để thực hiện dự án.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 8 -->
+    <section class="topic-section" id="chu-de-8">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 8: Địa giới hành chính, Bản đồ địa chính, Đăng ký đất đai & Cấp Giấy chứng nhận</h3>
+            <span class="article-range-badge">Chương VIII • Điều 60 – Điều 70 (Trang 53–61)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Giấy chứng nhận điện tử có giá trị pháp lý ngang bản giấy (Điều 62, Điều 64):</strong> Đăng ký đất đai điện tử và Giấy chứng nhận dạng điện tử có giá trị pháp lý tương đương bản giấy.</li>
+                <li><strong>Mở rộng mốc thời gian hợp thức hóa cấp Giấy chứng nhận lần đầu (Điều 66):</strong>
+                    <br>• Đất lấn, chiếm trước <strong>01/07/2014</strong> phù hợp quy hoạch được xem xét cấp Giấy chứng nhận.
+                    <br>• Đất giao không đúng thẩm quyền trước <strong>01/08/2024</strong> được xem xét cấp Giấy chứng nhận.
+                    <br>• Đất sử dụng không đúng mục đích từ 01/07/2014 đến trước ngày Luật này có hiệu lực thi hành (01/07/2027), nếu sử dụng ổn định, phù hợp quy hoạch, không ảnh hưởng quốc phòng, an ninh, môi trường, an toàn công trình vẫn được cấp Giấy chứng nhận.
+                </li>
+                <li><strong>Mở khóa "quy hoạch treo" khi cấp Giấy chứng nhận (Điểm c Khoản 1 Điều 69):</strong> Đất đã có quyết định thu hồi đất nhưng <strong>quá 03 năm chưa thực hiện chi trả bồi thường, hỗ trợ, tái định cư</strong> thì người sử dụng đất được cấp Giấy chứng nhận.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 64, Điều 65 (Khoản 1, 3, 4, 8, 9) – Giá trị pháp lý và Nguyên tắc cấp Giấy chứng nhận</span>
+                <div class="citation-meta"><span class="page-tag">Trang 55–57</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 64.1:</strong> Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất được cấp theo mẫu thống nhất trong cả nước dưới dạng điện tử hoặc dạng giấy. Giấy chứng nhận dạng điện tử và Giấy chứng nhận dạng giấy có giá trị pháp lý như nhau.</p>
+                <p><strong>Điều 65.1:</strong> Giấy chứng nhận được cấp theo từng thửa đất cho người có quyền sử dụng đất, quyền quản lý đất, quyền sở hữu tài sản gắn liền với đất khi có nhu cầu, đủ điều kiện và không thuộc trường hợp quy định tại Điều 69 của Luật này. Trường hợp đất giao cho chủ đầu tư thực hiện dự án để sản xuất, kinh doanh mà không phải để xây dựng nhà ở thì cấp 01 Giấy chứng nhận cho chủ đầu tư đối với toàn bộ diện tích đất đó; trường hợp chủ đầu tư có nhu cầu thì cấp Giấy chứng nhận cho từng thửa đất, từng công trình, hạng mục công trình, phần diện tích của hạng mục công trình phù hợp với quy hoạch chi tiết đã được phê duyệt theo quy định của pháp luật.</p>
+                <p><strong>Điều 65.4:</strong> Trường hợp quyền sử dụng đất hoặc quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất hoặc quyền sở hữu tài sản gắn liền với đất là tài sản chung của vợ và chồng thì phải ghi cả họ, tên vợ và họ, tên chồng trên Giấy chứng nhận.</p>
+                <p><strong>Điều 65.8:</strong> Nhà nước không xem xét lại thời hạn sử dụng đất đối với các trường hợp đã được cấp giấy chứng nhận về quyền sử dụng đất với thời hạn sử dụng đất lâu dài đúng với quy định của pháp luật về đất đai tại thời điểm cấp giấy chứng nhận về quyền sử dụng đất.</p>
+                <p><strong>Điều 65.9:</strong> Trường hợp đất có tranh chấp nhưng xác định được phạm vi diện tích, ranh giới đang tranh chấp thì phần diện tích không có tranh chấp mà đủ điều kiện tách thửa đất thì được cấp Giấy chứng nhận.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 66 & Điều 69 (Khoản 1) – Cấp GCN cho đất có vi phạm trước đây & Ngoại lệ quyết định thu hồi quá 3 năm</span>
+                <div class="citation-meta"><span class="page-tag">Trang 57–59</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 66.1:</strong> Hộ gia đình, cá nhân đang sử dụng đất được cấp Giấy chứng nhận khi thuộc một trong các trường hợp sau đây:</p>
+                <p>a) Đất có giấy tờ về quyền sử dụng đất. Chính phủ quy định về giấy tờ về quyền sử dụng đất tại điểm này;</p>
+                <p>b) Đất có nguồn gốc lấn, chiếm trước ngày 01 tháng 7 năm 2014 mà việc sử dụng đất phù hợp với quy hoạch tại thời điểm cấp Giấy chứng nhận;</p>
+                <p>c) Đất có nguồn gốc được giao không đúng thẩm quyền hoặc được giao quyền sử dụng đất không đúng quy định của pháp luật trước ngày 01 tháng 8 năm 2024 theo quy định của Chính phủ;</p>
+                <p>d) Hộ gia đình, cá nhân được Nhà nước giao đất, cho thuê đất, cấp giấy chứng nhận về quyền sử dụng đất mà đã sử dụng đất không đúng mục đích trước ngày 01 tháng 7 năm 2014 và việc sử dụng đất phù hợp với quy hoạch tại thời điểm cấp Giấy chứng nhận. Hộ gia đình, cá nhân được Nhà nước giao đất, cho thuê đất, cấp giấy chứng nhận về quyền sử dụng đất mà đã sử dụng đất không đúng mục đích từ ngày 01 tháng 7 năm 2014 đến trước ngày Luật này có hiệu lực thi hành và tại thời điểm cấp Giấy chứng nhận việc sử dụng đất ổn định, phù hợp với quy hoạch, không ảnh hưởng đến quốc phòng, an ninh, môi trường, an toàn công trình;</p>
+                <p>đ) Đất không có giấy tờ về quyền sử dụng đất, được sử dụng trước ngày 01 tháng 7 năm 2014 mà không thuộc trường hợp quy định tại các điểm b, c và d khoản này;</p>
+                <p>e) Hộ gia đình, cá nhân sử dụng đất do nhận chuyển quyền sử dụng đất trước ngày 01 tháng 8 năm 2024 đối với đất quy định tại các điểm a, b, c, d và đ khoản này mà chưa thực hiện thủ tục chuyển quyền sử dụng đất thì được cấp Giấy chứng nhận nếu đáp ứng điều kiện tương ứng quy định tại các điểm đó;</p>
+                <p><strong>Điều 69.1. c) (Không cấp GCN trừ trường hợp quá 3 năm):</strong> Đất đã có thông báo thu hồi đất còn hiệu lực theo quy định của pháp luật về đất đai; đất đã có quyết định thu hồi đất của cơ quan nhà nước có thẩm quyền, trừ trường hợp đã quá 03 năm kể từ thời điểm có quyết định thu hồi đất mà còn diện tích đất chưa thực hiện chi trả bồi thường, hỗ trợ, tái định cư thì được cấp Giấy chứng nhận theo quy định của Luật này;</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 9 -->
+    <section class="topic-section" id="chu-de-9">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 9: Tài chính về đất đai & Cơ chế Giá đất mới (Bảng giá đất 3 năm/lần)</h3>
+            <span class="article-range-badge">Chương IX • Điều 71 – Điều 76 (Trang 61–66)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi (Thay đổi lớn về định giá đất):</h4>
+            <ul>
+                <li><strong>Thay thế Bảng giá đất hằng năm bằng Bảng giá đất 03 năm/lần kết hợp Hệ số điều chỉnh giá đất (Điều 76):</strong> HĐND cấp tỉnh quyết định Bảng giá đất và Hệ số điều chỉnh giá đất (hệ số K) định kỳ <strong>03 năm một lần</strong> (áp dụng từ 01/01/2028) và điều chỉnh linh hoạt khi hạ tầng, quy hoạch thay đổi. Bảng giá đất + Hệ số điều chỉnh giá đất được dùng trực tiếp để tính tiền sử dụng đất, tiền thuê đất, giá khởi điểm đấu giá và tiền bồi thường khi thu hồi đất.</li>
+                <li><strong>Ổn định đơn giá thuê đất hằng năm 5 năm và khống chế trần tăng theo CPI (Điểm h Khoản 1 Điều 72):</strong> Chu kỳ ổn định đơn giá thuê đất hằng năm là 05 năm; mức điều chỉnh tăng chu kỳ tiếp theo <strong>không vượt quá tổng chỉ số giá tiêu dùng (CPI) hằng năm cả nước của giai đoạn 05 năm trước đó</strong>.</li>
+                <li><strong>Tỷ lệ bồi thường về đất không thấp hơn 01 (Điểm e Khoản 2 Điều 72):</strong> Tiền bồi thường tính theo Bảng giá đất × Hệ số điều chỉnh × Tỷ lệ bồi thường do UBND cấp tỉnh quy định (tỷ lệ này tối thiểu bằng 1).</li>
+                <li><strong>Chế tài tài chính đối với dự án chậm tiến độ (Khoản 6 Điều 72):</strong> Dự án chậm tiến độ so với chấp thuận chủ trương đầu tư/GCN đăng ký đầu tư phải nộp thêm <strong>tiền sử dụng đất tăng thêm, tiền thuê đất tăng thêm</strong> cho đến khi hoàn thành hoặc chấm dứt dự án.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 72 (Khoản 1, 2, 3, 4, 6) – Căn cứ và Thời điểm tính tiền sử dụng đất, tiền thuê đất, tiền bồi thường</span>
+                <div class="citation-meta"><span class="page-tag">Trang 61–64</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>1. d)</strong> Giá đất theo bảng giá đất, hệ số điều chỉnh giá đất; trường hợp đấu giá quyền sử dụng đất thì giá đất là giá trúng đấu giá; trường hợp thuê đất thì giá đất căn cứ vào đơn giá thuê đất, hình thức Nhà nước cho thuê đất thu tiền thuê đất hằng năm hoặc cho thuê đất thu tiền thuê đất một lần cho cả thời gian thuê;</p>
+                <p><strong>1. h)</strong> Đơn giá thuê đất hằng năm được áp dụng ổn định theo chu kỳ 05 năm. Đơn giá thuê đất cho chu kỳ tiếp theo được tính căn cứ vào bảng giá đất, hệ số điều chỉnh giá đất tính tiền thuê đất của năm đầu tiên của chu kỳ ổn định tiếp theo. Trường hợp đơn giá thuê đất của chu kỳ tiếp theo tăng so với đơn giá thuê đất của chu kỳ trước thì đơn giá thuê đất của chu kỳ tiếp theo được điều chỉnh nhưng không quá tỷ lệ điều chỉnh do Chính phủ quy định cho từng giai đoạn. Tỷ lệ điều chỉnh do Chính phủ quy định cho từng giai đoạn không quá tổng chỉ số giá tiêu dùng (CPI) hằng năm cả nước của giai đoạn 05 năm trước đó.</p>
+                <p><strong>2. Căn cứ tính tiền bồi thường khi Nhà nước thu hồi đất bao gồm:</strong> a) Diện tích đất thu hồi; b) Thời hạn sử dụng đất; c) Loại đất thu hồi; d) Hình thức giao đất, cho thuê đất; đ) Giá đất theo bảng giá đất, hệ số điều chỉnh giá đất; e) Tỷ lệ bồi thường phù hợp với tình hình thực tế do Ủy ban nhân dân cấp tỉnh quy định. Tỷ lệ bồi thường về đất không thấp hơn 01.</p>
+                <p><strong>3. c)</strong> Đối với trường hợp cơ quan nhà nước có thẩm quyền quyết định điều chỉnh quy hoạch chi tiết mà không phải điều chỉnh quyết định giao đất, cho thuê đất là thời điểm cơ quan nhà nước có thẩm quyền quyết định điều chỉnh quy hoạch chi tiết;</p>
+                <p><strong>3. h)</strong> Trường hợp cơ quan có thẩm quyền chậm thực hiện thủ tục hành chính làm ảnh hưởng đến quyền của người sử dụng đất thì thời điểm xác định giá đất để xác định nghĩa vụ tài chính về đất đai được xác định tại thời điểm phải hoàn thành thủ tục hành chính theo thời gian giải quyết thủ tục hành chính theo quy định của pháp luật và phải thể hiện thời điểm xác định giá đất ngay tại văn bản, quyết định giải quyết thủ tục hành chính bị chậm, trừ trường hợp thực hiện thủ tục gia hạn sử dụng đất.</p>
+                <p><strong>4.</strong> Thời hạn nộp tiền sử dụng đất, tiền thuê đất thực hiện theo quy định của pháp luật về quản lý thuế, trừ trường hợp đấu giá quyền sử dụng đất thì thực hiện theo phương án đấu giá quyền sử dụng đất nhưng không quá 12 tháng kể từ ngày có quyết định công nhận kết quả trúng đấu giá.</p>
+                <p><strong>6.</strong> Đất được Nhà nước giao, cho thuê để thực hiện dự án đầu tư nhưng đến thời điểm phải hoàn thành tiến độ thực hiện dự án đầu tư hoặc phải hoàn thành việc đầu tư xây dựng theo đúng tiến độ quy định tại văn bản chấp thuận chủ trương đầu tư, Giấy chứng nhận đăng ký đầu tư hoặc văn bản chấp thuận điều chỉnh chủ trương đầu tư, Giấy chứng nhận đăng ký đầu tư điều chỉnh mà chưa hoàn thành thì Nhà nước thu một khoản tiền sử dụng đất tăng thêm, tiền thuê đất tăng thêm đối với diện tích đất không triển khai thực hiện hoặc chậm hoàn thành tiến độ thực hiện dự án đầu tư cho đến khi hoàn thành hoặc chấm dứt hoạt động của dự án đầu tư theo quy định của pháp luật, trừ trường hợp bất khả kháng hoặc trở ngại khách quan.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 75 & Điều 76 – Nguyên tắc định giá đất, Bảng giá đất và Hệ số điều chỉnh giá đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 65–66</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 75.1:</strong> Giá đất do Nhà nước quyết định, việc định giá đất phải bảo đảm các nguyên tắc sau đây: a) Phù hợp mục tiêu phát triển từng thời kỳ; b) Tuân thủ đúng trình tự, thủ tục định giá đất; c) Dựa trên dữ liệu đất đai và dữ liệu chuyên ngành có liên quan; d) Bảo đảm hài hòa lợi ích giữa Nhà nước, người sử dụng đất và nhà đầu tư, góp phần thúc đẩy phát triển kinh tế - xã hội, nâng cao sức cạnh tranh của nền kinh tế, khả năng tiếp cận đất đai đối với người chưa có quyền sử dụng đất và chi phí đầu vào hợp lý cho hoạt động sản xuất, kinh doanh; đ) Bảo đảm trung thực, khách quan, công khai, minh bạch.</p>
+                <p><strong>Điều 76.1:</strong> Bảng giá đất, hệ số điều chỉnh giá đất được áp dụng đối với các trường hợp sau đây: a) Tính các khoản thu ngân sách nhà nước từ đất đai theo quy định của Luật này; b) Xác định giá khởi điểm để đấu giá quyền sử dụng đất; c) Tính tiền bồi thường khi Nhà nước thu hồi đất theo quy định của Luật này; d) Trường hợp khác mà pháp luật quy định áp dụng bảng giá đất, hệ số điều chỉnh giá đất.</p>
+                <p><strong>Điều 76.5:</strong> Hệ số điều chỉnh giá đất là tỷ lệ tăng, giảm giá đất của các loại đất khi có sự khác nhau về khu vực, vị trí, điều kiện hạ tầng, quy hoạch và yếu tố tương ứng khác đã quy định trong bảng giá đất.</p>
+                <p><strong>Điều 76.6:</strong> Bảng giá đất, hệ số điều chỉnh giá đất do Hội đồng nhân dân cấp tỉnh quyết định định kỳ 03 năm một lần dựa trên các nguyên tắc, căn cứ quy định tại Điều 75 của Luật này. Bảng giá đất, hệ số điều chỉnh giá đất được xem xét, sửa đổi, bổ sung, điều chỉnh tăng hoặc giảm do yêu cầu quản lý nhà nước về đất đai và quản lý giá đất phù hợp với mục tiêu phát triển trong từng thời kỳ hoặc khi có thay đổi về điều kiện hạ tầng, quy hoạch, địa giới đơn vị hành chính, tên khu vực, vị trí, tên đường, phố, đoạn đường trong bảng giá đất.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 10 -->
+    <section class="topic-section" id="chu-de-10">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 10: Điều tra, Thống kê, Kiểm kê & Cơ sở dữ liệu quốc gia về đất đai</h3>
+            <span class="article-range-badge">Chương X • Điều 77 – Điều 80 (Trang 67–69)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Mã định danh duy nhất cho từng thửa đất (Khoản 2 Điều 79):</strong> Mỗi thửa đất được gắn 01 mã định danh duy nhất, thống nhất trên phạm vi cả nước để làm cơ sở tham chiếu cho các cơ sở dữ liệu quốc gia khác.</li>
+                <li><strong>Giá trị pháp lý như bản chính (Khoản 6 Điều 79):</strong> Dữ liệu gốc trong Cơ sở dữ liệu quốc gia về đất đai có giá trị sử dụng chính thức như bản chính giấy tờ, tài liệu được số hóa.</li>
+                <li><strong>Chu kỳ thống kê, kiểm kê (Điều 77):</strong> Thống kê đất đai thực hiện hằng năm; kiểm kê đất đai thực hiện <strong>05 năm một lần</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 79 (Khoản 1, 2, 6) – Cơ sở dữ liệu quốc gia về đất đai & Mã định danh thửa đất</span>
+                <div class="citation-meta"><span class="page-tag">Trang 68–69</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>1.</strong> Cơ sở dữ liệu quốc gia về đất đai là tập hợp các cơ sở dữ liệu thành phần trong đó dữ liệu được sắp xếp, tổ chức để truy cập, khai thác, chia sẻ, quản lý và cập nhật thông qua phương tiện điện tử, bao gồm: a) Cơ sở dữ liệu địa chính; b) Cơ sở dữ liệu chất lượng đất; c) Cơ sở dữ liệu quy hoạch sử dụng đất; d) Cơ sở dữ liệu giá đất; đ) Cơ sở dữ liệu thống kê, kiểm kê đất đai; e) Cơ sở dữ liệu khác liên quan đến đất đai.</p>
+                <p><strong>2.</strong> Cơ sở dữ liệu quốc gia về đất đai được xây dựng đồng bộ, thống nhất theo tiêu chuẩn, quy chuẩn quốc gia trong phạm vi cả nước. Mỗi thửa đất được gắn 01 mã định danh duy nhất, thống nhất trên phạm vi cả nước để làm cơ sở tham chiếu cho các mã định danh trong các cơ sở dữ liệu quốc gia khác, cơ sở dữ liệu chuyên ngành và cơ sở dữ liệu khác liên quan đến đất đai.</p>
+                <p><strong>6.</strong> Dữ liệu trong cơ sở dữ liệu quốc gia về đất đai có giá trị sử dụng chính thức; dữ liệu gốc về đất đai được tạo lập có giá trị sử dụng như bản chính giấy tờ, tài liệu được số hóa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 11 -->
+    <section class="topic-section" id="chu-de-11">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 11: Thời hạn, Hạn mức & Chế độ sử dụng đất (Lấn biển, Đa mục đích, Công trình ngầm/trên không, Góp quyền)</h3>
+            <span class="article-range-badge">Chương XI • Điều 81 – Điều 94 (Trang 69–80)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Thời hạn & Hạn mức (Điều 81, Điều 82):</strong> Đất nông nghiệp cá nhân thời hạn 50 năm (tự động gia hạn); hạn mức nhận chuyển quyền đất nông nghiệp không quá <strong>15 lần</strong> hạn mức giao đất nông nghiệp tại địa phương. Dự án đầu tư thời hạn không quá 50 năm, trường hợp đặc biệt không quá 70 năm.</li>
+                <li><strong>Gia hạn khi điều chỉnh quy hoạch (Điểm b, c Khoản 3 Điều 81):</strong> Hết thời hạn sử dụng đất mà quy hoạch thay đổi, nếu người sử dụng đất đề xuất dự án đầu tư theo quy hoạch mới thì được giao/thuê đất <strong>không đấu giá, không đấu thầu</strong>; nếu quy hoạch vào mục đích quốc phòng, an ninh, công cộng thì được gia hạn sử dụng trong thời gian Nhà nước chưa thu hồi.</li>
+                <li><strong>Sử dụng đất kết hợp đa mục đích (Điều 90):</strong> Cho phép sử dụng một phần diện tích đất chính vào mục đích khác mà không phải chuyển mục đích sử dụng đất (ví dụ: đất rừng sản xuất là rừng trồng, đất phi nông nghiệp khai thác khoáng sản nhóm III, IV làm vật liệu xây dựng) nếu có phương án và thực hiện đầy đủ nghĩa vụ tài chính.</li>
+                <li><strong>Hoạt động lấn biển & Công trình trên không, công trình ngầm (Điều 85, Điều 91):</strong> Khu vực biển trong quy hoạch lấn biển đã duyệt chủ trương đầu tư được quản lý và hưởng ưu đãi như đất liền; chủ đầu tư công trình trên không, công trình ngầm được cấp Giấy chứng nhận quyền sở hữu công trình.</li>
+                <li><strong>Góp quyền sử dụng đất, điều chỉnh lại đất đai (Điều 92):</strong> Sắp xếp lại đất đai trong khu vực trên cơ sở đồng thuận của người sử dụng đất, ưu tiên quỹ đất cho hạ tầng kỹ thuật, giao thông, hạ tầng xã hội.</li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 81 (Khoản 2, 3) & Điều 82 (Khoản 2) – Thời hạn, Gia hạn và Hạn mức nhận chuyển quyền</span>
+                <div class="citation-meta"><span class="page-tag">Trang 70–72</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 81.2. a):</strong> Thời hạn giao đất nông nghiệp đối với cá nhân sử dụng đất quy định tại khoản 1 và khoản 5 Điều 51 của Luật này và công nhận quyền sử dụng đất nông nghiệp đối với cá nhân là 50 năm. Khi hết thời hạn sử dụng đất thì được tiếp tục sử dụng đất theo thời hạn quy định tại điểm này mà không phải làm thủ tục gia hạn;</p>
+                <p><strong>Điều 81.2. c):</strong> Ngoài các trường hợp quy định tại điểm a và điểm b khoản này, thời hạn giao đất, cho thuê đất không quá 50 năm, trường hợp đặc biệt không quá 70 năm, được tính từ ngày có quyết định giao đất, cho thuê đất.</p>
+                <p><strong>Điều 81.3. b):</strong> Khi hết thời hạn sử dụng đất, mục đích sử dụng đất không còn phù hợp với quy hoạch do Nhà nước có thay đổi, điều chỉnh quy hoạch, Nhà nước chưa thu hồi đất và người sử dụng đất có đề xuất dự án đầu tư theo quy hoạch đã thay đổi, điều chỉnh thì được Nhà nước giao đất, cho thuê đất không đấu giá quyền sử dụng đất, không đấu thầu lựa chọn nhà đầu tư để thực hiện dự án đó;</p>
+                <p><strong>Điều 81.3. d):</strong> ...Quá thời hạn 24 tháng kể từ thời điểm hết thời hạn sử dụng đất mà người sử dụng đất không xử lý tài sản thì Nhà nước thu hồi đất mà không bồi thường về đất và tài sản gắn liền với đất; trường hợp phải phá dỡ, chủ sở hữu tài sản phải chịu chi phí phá dỡ.</p>
+                <p><strong>Điều 82.2:</strong> Hạn mức nhận chuyển quyền sử dụng đất nông nghiệp của cá nhân không quá 15 lần hạn mức giao đất nông nghiệp của cá nhân đối với mỗi loại đất trên địa bàn cấp tỉnh.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 85 (Khoản 3), Điều 90 (Khoản 1, 2) & Điều 91 (Khoản 2, 3, 6) – Lấn biển, Đất đa mục đích & Công trình ngầm/trên không</span>
+                <div class="citation-meta"><span class="page-tag">Trang 74–78</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 85.3:</strong> Khu vực biển được xác định để thực hiện hoạt động lấn biển trong quy hoạch đã được cơ quan có thẩm quyền phê duyệt và dự án đầu tư đã được cơ quan nhà nước có thẩm quyền chấp thuận, quyết định chủ trương đầu tư thì việc quản lý, sử dụng khu vực biển để thực hiện hoạt động lấn biển như đối với đất đai trên đất liền; việc áp dụng chính sách ưu đãi về địa bàn, lĩnh vực đầu tư đối với khu vực lấn biển như đối với đất đai trên đất liền.</p>
+                <p><strong>Điều 90.1:</strong> Sử dụng đất kết hợp đa mục đích là việc sử dụng một phần diện tích đất của mục đích sử dụng đất chính vào mục đích khác mà không phải chuyển mục đích sử dụng đất. Mục đích sử dụng đất chính là mục đích của thửa đất được Nhà nước giao đất, cho thuê đất, công nhận quyền sử dụng đất, đang sử dụng đất mà đủ điều kiện cấp Giấy chứng nhận, đất được giao để quản lý.</p>
+                <p><strong>Điều 90.2:</strong> Đất rừng sản xuất là rừng trồng, đất phi nông nghiệp mà không phải đất quốc phòng, đất an ninh được sử dụng kết hợp đa mục đích để thực hiện thăm dò, khai thác khoáng sản nhóm III làm vật liệu xây dựng, khai thác khoáng sản nhóm IV theo quy định của pháp luật về địa chất và khoáng sản; việc sử dụng đất kết hợp đa mục đích để khai thác loại khoáng sản khác theo quy định của Chính phủ.</p>
+                <p><strong>Điều 91.3:</strong> Người sử dụng đất được chuyển nhượng, cho thuê, cho thuê lại không gian trên không, dưới lòng đất sau khi được Nhà nước xác định theo quy định của pháp luật về xây dựng, pháp luật về quy hoạch đô thị và nông thôn, pháp luật về kiến trúc.</p>
+                <p><strong>Điều 91.6:</strong> Việc cấp Giấy chứng nhận đối với đất xây dựng công trình trên không, công trình ngầm được thực hiện theo quy định sau đây: a) Chủ đầu tư dự án xây dựng công trình trên không, công trình ngầm được cấp Giấy chứng nhận đối với diện tích đất xây dựng công trình trên mặt đất phục vụ cho việc vận hành, khai thác sử dụng công trình trên không, công trình ngầm; b) Chủ đầu tư dự án xây dựng công trình trên không, công trình ngầm được chứng nhận quyền sở hữu đối với công trình đó.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 12 -->
+    <section class="topic-section" id="chu-de-12">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 12: Giám sát, Thanh tra, Kiểm toán & Giải quyết tranh chấp, Khiếu nại, Tố cáo</h3>
+            <span class="article-range-badge">Chương XII • Điều 95 – Điều 104 (Trang 80–83)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi:</h4>
+            <ul>
+                <li><strong>Cơ chế hòa giải đa dạng (Điều 99):</strong> Bổ sung hòa giải thương mại bên cạnh hòa giải ở cơ sở và hòa giải bắt buộc tại UBND cấp xã trước khi Tòa án hoặc Chủ tịch UBND cấp xã thụ lý giải quyết tranh chấp đất chưa có giấy tờ.</li>
+                <li><strong>Phân định thẩm quyền giải quyết tranh chấp (Điều 100):</strong>
+                    <br>• Đất có Giấy chứng nhận/giấy tờ hoặc tranh chấp tài sản gắn liền với đất: Do <strong>Tòa án</strong> giải quyết.
+                    <br>• Đất không có giấy tờ: Đương sự chọn khởi kiện Tòa án hoặc yêu cầu <strong>Chủ tịch UBND cấp xã</strong> giải quyết (lần 1); nếu không đồng ý thì khởi kiện Tòa án hoặc yêu cầu <strong>Chủ tịch UBND cấp tỉnh</strong> giải quyết (lần 2 - quyết định có hiệu lực thi hành).
+                    <br>• Tranh chấp phát sinh từ hoạt động thương mại liên quan đến đất đai: Do <strong>Tòa án hoặc Trọng tài thương mại Việt Nam</strong> giải quyết.
+                </li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 99 & Điều 100 – Hòa giải và Thẩm quyền giải quyết tranh chấp đất đai</span>
+                <div class="citation-meta"><span class="page-tag">Trang 81–82</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 99.1:</strong> Nhà nước khuyến khích các bên tranh chấp đất đai tự hòa giải, hòa giải ở cơ sở theo quy định của pháp luật về hòa giải ở cơ sở, hòa giải theo quy định của pháp luật về hòa giải thương mại hoặc cơ chế hòa giải khác theo quy định của pháp luật.</p>
+                <p><strong>Điều 99.2:</strong> Trước khi Tòa án hoặc Chủ tịch Ủy ban nhân dân cấp xã giải quyết tranh chấp đất đai theo quy định tại khoản 2 Điều 100 của Luật này thì Ủy ban nhân dân cấp xã nơi có đất tranh chấp phải thực hiện hòa giải.</p>
+                <p><strong>Điều 100.1:</strong> Tranh chấp đất đai mà các bên tranh chấp hoặc một trong các bên tranh chấp có một trong các loại giấy chứng nhận về quyền sử dụng đất hoặc có một trong các loại giấy tờ về quyền sử dụng đất hoặc tranh chấp về tài sản gắn liền với đất thì do Tòa án giải quyết.</p>
+                <p><strong>Điều 100.2:</strong> Trường hợp tranh chấp không thuộc quy định tại khoản 1 Điều này thì các bên tranh chấp được lựa chọn nộp đơn yêu cầu giải quyết tranh chấp tại Ủy ban nhân dân cấp xã hoặc khởi kiện ra Tòa án theo quy định của pháp luật về tố tụng dân sự.</p>
+                <p><strong>Điều 100.3:</strong> Trường hợp lựa chọn giải quyết tranh chấp tại Ủy ban nhân dân cấp xã thì Chủ tịch Ủy ban nhân dân cấp xã có thẩm quyền giải quyết. Nếu không đồng ý với quyết định giải quyết của Chủ tịch Ủy ban nhân dân cấp xã thì các bên tranh chấp có quyền khởi kiện tại Tòa án hoặc yêu cầu Chủ tịch Ủy ban nhân dân cấp tỉnh giải quyết; nếu yêu cầu Chủ tịch Ủy ban nhân dân cấp tỉnh giải quyết thì quyết định giải quyết của Chủ tịch Ủy ban nhân dân cấp tỉnh là quyết định có hiệu lực thi hành.</p>
+                <p><strong>Điều 100.4:</strong> Tranh chấp giữa các bên phát sinh từ hoạt động thương mại liên quan đến đất đai do Tòa án giải quyết theo quy định của pháp luật về tố tụng dân sự hoặc do Trọng tài thương mại Việt Nam giải quyết theo quy định của pháp luật về trọng tài thương mại.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHỦ ĐỀ 13 -->
+    <section class="topic-section" id="chu-de-13">
+        <div class="topic-header">
+            <h3 class="topic-title">Chủ đề 13: Sửa đổi các luật liên quan, Hiệu lực thi hành & Quy định chuyển tiếp</h3>
+            <span class="article-range-badge">Chương XIII • Điều 105 – Điều 112 (Trang 84–92)</span>
+        </div>
+        <div class="summary-box">
+            <h4>Điểm nhấn cốt lõi (Lưu ý đặc biệt về mốc thời gian và dự án đang triển khai):</h4>
+            <ul>
+                <li><strong>Sửa đổi Luật PPP về thanh toán dự án BT bằng quỹ đất (Điều 105):</strong> Cho phép thanh toán hợp đồng BT bằng quỹ đất thu hồi, đất công, hoặc <strong>quỹ đất dự kiến lấn biển</strong> (đối với dự án BT nhiệm vụ chính trị, hội nhập, phát triển KT-XH theo chỉ đạo của Bộ Chính trị, Ban Bí thư, Đảng ủy Chính phủ). Giao đất đối ứng không đấu giá, không đấu thầu; giá đất tạm tính căn cứ bảng giá đất và hệ số điều chỉnh giá đất tại thời điểm lập dự án/hồ sơ mời thầu.</li>
+                <li><strong>Các mốc hiệu lực thi hành (Điều 109):</strong>
+                    <br>• <strong>01/01/2027:</strong> Điều 108 (sửa đổi Luật Công chứng, giao Bộ Tư pháp công bố danh mục giao dịch phải công chứng, chứng thực) có hiệu lực.
+                    <br>• <strong>01/07/2027:</strong> Toàn bộ Luật Đất đai 47/2026/QH16 có hiệu lực; thay thế Luật Đất đai 31/2024/QH15 và Nghị quyết 254/2025/QH15 (trừ một số quy định về thu hồi đất thanh toán BT tại NQ 254 tiếp tục áp dụng).
+                    <br>• <strong>01/01/2028:</strong> Bảng giá đất và hệ số điều chỉnh giá đất theo Luật mới bắt đầu áp dụng (từ nay đến hết 31/12/2027 vẫn áp dụng quy định giá đất của Luật 31/2024/QH15 và Nghị quyết 254/2025/QH15).
+                </li>
+                <li><strong>Quy định chuyển tiếp quan trọng cho doanh nghiệp & dự án (Điều 110, 111, 112):</strong>
+                    <br>• Dự án đã có văn bản cho phép nhận chuyển quyền QSDĐ trước <strong>01/01/2026</strong> nếu đạt trên 75% diện tích và trên 75% số người sử dụng đất thì được áp dụng cơ chế thu hồi phần còn lại theo Điều 34.4.i (Khoản 9 Điều 110).
+                    <br>• Phương án bồi thường đã duyệt trước 01/07/2027 nhưng <strong>quá 03 năm chưa chi trả</strong> phải rà soát, lập lại theo nguyên tắc có lợi hơn cho người bị thu hồi đất (Khoản 5 Điều 110).
+                    <br>• Sổ đỏ đã cấp trước 01/07/2027 không bắt buộc phải cấp đổi và không phải điều chỉnh lại tên loại đất nếu chưa làm thủ tục (Điều 112).
+                </li>
+            </ul>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 105 & Điều 109 – Thanh toán quỹ đất dự án BT & Hiệu lực thi hành</span>
+                <div class="citation-meta"><span class="page-tag">Trang 84–86</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 105 (Sửa đổi điểm a khoản 2a Điều 45 Luật PPP):</strong> “a) Thanh toán bằng quỹ đất được thu hồi theo quy định của pháp luật về đất đai, quỹ đất do cơ quan, tổ chức của Nhà nước quản lý, quỹ đất dự kiến lấn biển để thực hiện dự án đối ứng. Việc sử dụng quỹ đất dự kiến lấn biển tại điểm này chỉ áp dụng đối với dự án BT có mục tiêu thực hiện nhiệm vụ chính trị, hội nhập quốc tế và phát triển kinh tế - xã hội theo chỉ đạo của Bộ Chính trị, Ban Bí thư, Đảng ủy Chính phủ. Việc giao đất, cho thuê đất để thực hiện dự án đối ứng là trường hợp giao đất, cho thuê đất không đấu giá quyền sử dụng đất, không đấu thầu lựa chọn nhà đầu tư thực hiện dự án đầu tư có sử dụng đất. Trình tự, thủ tục giao đất, cho thuê đất thực hiện theo quy định của pháp luật về đất đai. Giá đất tạm tính của quỹ đất dự kiến thanh toán dự án BT, khu vực biển được lựa chọn để hình thành quỹ đất thanh toán dự án BT được tính căn cứ vào bảng giá đất, hệ số điều chỉnh giá đất tại thời điểm lập dự án, lập hồ sơ mời thầu. Việc thanh toán được thực hiện theo cơ chế bù trừ chênh lệch giữa giá trị công trình BT và giá trị quỹ đất thanh toán;”.</p>
+                <p><strong>Điều 109.1:</strong> Luật này có hiệu lực thi hành từ ngày 01 tháng 7 năm 2027, trừ quy định tại khoản 4 và khoản 5 Điều này.</p>
+                <p><strong>Điều 109.2:</strong> Luật Đất đai số 31/2024/QH15 đã được sửa đổi, bổ sung một số điều... hết hiệu lực kể từ ngày Luật này có hiệu lực thi hành, trừ các nội dung có liên quan quy định tại các Điều 110, 111 và 112 của Luật này. Đối với các quy định về giá đất tại Luật Đất đai số 31/2024/QH15 thì thực hiện theo quy định tại khoản 4 Điều này.</p>
+                <p><strong>Điều 109.3:</strong> Nghị quyết số 254/2025/QH15 ngày 11 tháng 12 năm 2025 của Quốc hội quy định một số cơ chế, chính sách tháo gỡ khó khăn, vướng mắc trong tổ chức thi hành Luật Đất đai (sau đây gọi là Nghị quyết số 254/2025/QH15) hết hiệu lực kể từ ngày 01 tháng 7 năm 2027, trừ quy định về thu hồi đất tạo quỹ đất để thanh toán dự án theo Hợp đồng Xây dựng - Chuyển giao (Hợp đồng BT) tại điểm c khoản 2 Điều 3; điểm a khoản 4, điểm b khoản 9 và khoản 10 Điều 4; khoản 5 Điều 5; điểm c khoản 2 và khoản 3 Điều 10; khoản 7 và khoản 8 Điều 11.</p>
+                <p><strong>Điều 109.4:</strong> Bảng giá đất và hệ số điều chỉnh giá đất theo quy định của Luật này được ban hành để áp dụng từ ngày 01 tháng 01 năm 2028. Các quy định về giá đất tại Luật Đất đai số 31/2024/QH15, Nghị quyết số 254/2025/QH15 được áp dụng cho các trường hợp đến hết ngày 31 tháng 12 năm 2027.</p>
+                <p><strong>Điều 109.5:</strong> Điều 108 của Luật này có hiệu lực thi hành từ ngày 01 tháng 01 năm 2027.</p>
+            </div>
+        </div>
+
+        <div class="citation-card">
+            <div class="citation-header" onclick="toggleCard(this)">
+                <span class="citation-title">Trích dẫn Điều 110 (Khoản 3, 5, 9, 15, 20), Điều 111 & Điều 112 (Khoản 1, 3) – Quy định chuyển tiếp trọng yếu</span>
+                <div class="citation-meta"><span class="page-tag">Trang 86–92</span><span>▼</span></div>
+            </div>
+            <div class="citation-body">
+                <p><strong>Điều 110.5:</strong> Trường hợp phương án bồi thường, hỗ trợ, tái định cư được phê duyệt trước ngày Luật này có hiệu lực thi hành mà đã quá 03 năm kể từ ngày phê duyệt phương án chưa thực hiện chi trả bồi thường, hỗ trợ, tái định cư thì phải rà soát; trường hợp tiếp tục thu hồi đất thì điều chỉnh hoặc lập lại phương án bồi thường, hỗ trợ, tái định cư theo quy định tại thời điểm điều chỉnh, lập lại phương án bồi thường, hỗ trợ, tái định cư hoặc tại thời điểm đã phê duyệt phương án bồi thường, hỗ trợ, tái định cư trước đó theo nguyên tắc có lợi hơn cho người có đất thu hồi; trường hợp không tiếp tục thu hồi đất thì hủy quyết định phê duyệt phương án bồi thường, hỗ trợ, tái định cư đã ban hành.</p>
+                <p><strong>Điều 110.9:</strong> Trường hợp đã có văn bản của cơ quan nhà nước có thẩm quyền cho phép tổ chức kinh tế nhận chuyển quyền sử dụng đất để thực hiện dự án đầu tư theo quy định trước ngày 01 tháng 01 năm 2026 mà dự án đáp ứng các điều kiện quy định tại điểm i khoản 4 Điều 34 của Luật này thì được thực hiện theo quy định của Luật này.</p>
+                <p><strong>Điều 110.15:</strong> Tổ chức, hộ gia đình, cá nhân, người Việt Nam định cư ở nước ngoài, doanh nghiệp có vốn đầu tư nước ngoài đã nộp hồ sơ để thực hiện thủ tục giao đất, cho thuê đất, chuyển mục đích sử dụng đất mà đến ngày Luật này có hiệu lực thi hành nhưng chưa có quyết định giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất thì việc giao đất, cho thuê đất, chuyển mục đích sử dụng đất thực hiện theo quy định của pháp luật tại thời điểm nộp hồ sơ; trường hợp người đã nộp hồ sơ có đề nghị thì được thực hiện theo quy định của Luật này.</p>
+                <p><strong>Điều 111.1:</strong> Việc xác định giá đất có thời điểm định giá đất trước ngày 01 tháng 01 năm 2028 được thực hiện theo quy định của Luật Đất đai số 31/2024/QH15, Nghị quyết số 254/2025/QH15.</p>
+                <p><strong>Điều 112.1 & 112.3:</strong> Các loại đất đã được xác định theo quy định của pháp luật về đất đai trước ngày Luật này có hiệu lực thi hành, theo hồ sơ địa chính dạng giấy hoặc theo giấy chứng nhận về quyền sử dụng đất đã cấp và giấy tờ liên quan đến đất đai trước ngày Luật này có hiệu lực thi hành thì không phải điều chỉnh lại loại đất theo quy định của Luật này... Người có giấy chứng nhận về quyền sử dụng đất đã được cấp trước ngày Luật này có hiệu lực thi hành không phải cấp đổi sang Giấy chứng nhận; trường hợp có đề nghị thì được cấp đổi sang Giấy chứng nhận theo quy định của Luật này.</p>
+                <p><em>"Luật này được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XVI, Kỳ họp thứ 2 thông qua ngày 21 tháng 11 năm 2026. CHỦ TỊCH QUỐC HỘI: Trần Thanh Mẫn (đã ký và đóng dấu)."</em></p>
+            </div>
+        </div>
+    </section>
+
+
+</main>
+
+<div class="bottom-bar">
+    <button class="bottom-btn primary" onclick="openToc()">☰ Chọn chủ đề</button>
+    <button class="bottom-btn" id="toggleQuotesBtn" onclick="toggleAllQuotes()">Thu gọn trích dẫn</button>
+    <button class="bottom-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑ Lên đầu</button>
+</div>
+
+<script>
+    // Wrap tables in scrollable container for mobile
+    document.querySelectorAll('.key-point-table').forEach(tbl => {
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrap';
+        tbl.parentNode.insertBefore(wrap, tbl);
+        wrap.appendChild(tbl);
+    });
+
+    let allExpanded = true;
+
+    function openToc() {
+        document.getElementById('tocOverlay').classList.add('open');
+        document.getElementById('tocDrawer').classList.add('open');
+    }
+
+    function closeToc() {
+        document.getElementById('tocOverlay').classList.remove('open');
+        document.getElementById('tocDrawer').classList.remove('open');
+    }
+
+    function toggleCard(headerEl) {
+        const body = headerEl.nextElementSibling;
+        const icon = headerEl.querySelector('.citation-meta span:last-child');
+        body.classList.toggle('collapsed');
+        icon.textContent = body.classList.contains('collapsed') ? '▶' : '▼';
+    }
+
+    function toggleAllQuotes() {
+        allExpanded = !allExpanded;
+        document.querySelectorAll('.citation-body').forEach(body => {
+            if (allExpanded) {
+                body.classList.remove('collapsed');
+                body.previousElementSibling.querySelector('.citation-meta span:last-child').textContent = '▼';
+            } else {
+                body.classList.add('collapsed');
+                body.previousElementSibling.querySelector('.citation-meta span:last-child').textContent = '▶';
+            }
+        });
+        document.getElementById('toggleQuotesBtn').textContent = allExpanded ? 'Thu gọn trích dẫn' : 'Mở tất cả trích dẫn';
+    }
+
+    function removeHighlights() {
+        document.querySelectorAll('mark').forEach(mark => {
+            const parent = mark.parentNode;
+            parent.replaceChild(document.createTextNode(mark.textContent), mark);
+            parent.normalize();
+        });
+    }
+
+    function highlightText(node, keyword) {
+        if (node.nodeType === 3) {
+            const val = node.nodeValue;
+            const idx = val.toLowerCase().indexOf(keyword.toLowerCase());
+            if (idx >= 0) {
+                const span = document.createElement('mark');
+                span.textContent = val.substr(idx, keyword.length);
+                const after = node.splitText(idx);
+                after.nodeValue = after.nodeValue.substr(keyword.length);
+                node.parentNode.insertBefore(span, after);
+                return 1;
+            }
+        } else if (node.nodeType === 1 && node.nodeName !== 'SCRIPT' && node.nodeName !== 'STYLE') {
+            for (let i = 0; i < node.childNodes.length; i++) {
+                i += highlightText(node.childNodes[i], keyword);
+            }
+        }
+        return 0;
+    }
+
+    function filterContent() {
+        const keyword = document.getElementById('searchInput').value.trim();
+        removeHighlights();
+        const sections = document.querySelectorAll('.topic-section');
+        if (!keyword) {
+            resetSearch();
+            return;
+        }
+        let visibleCount = 0;
+        sections.forEach(sec => {
+            const text = sec.textContent.toLowerCase();
+            if (text.includes(keyword.toLowerCase())) {
+                sec.style.display = 'block';
+                visibleCount++;
+                sec.querySelectorAll('.citation-body').forEach(b => {
+                    b.classList.remove('collapsed');
+                    b.previousElementSibling.querySelector('.citation-meta span:last-child').textContent = '▼';
+                });
+                highlightText(sec, keyword);
+            } else {
+                sec.style.display = 'none';
+            }
+        });
+        document.getElementById('searchStats').textContent = `Tìm thấy ${visibleCount}/13 chủ đề chứa "${keyword}"`;
+    }
+
+    function resetSearch() {
+        document.getElementById('searchInput').value = '';
+        removeHighlights();
+        document.querySelectorAll('.topic-section').forEach(sec => {
+            sec.style.display = 'block';
+        });
+        document.getElementById('searchStats').textContent = 'Đang hiển thị tất cả 13 chủ đề';
+    }
+
+    document.getElementById('searchInput').addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') filterContent();
+    });
+</script>
+</body>
+</html>
